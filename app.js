@@ -20,7 +20,7 @@
       en: {
         title: 'Privacy Policy',
         paras: [
-          'ApnaSaath collects your name, mobile number and approximate GPS coordinates to group nearby askers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles around your location.',
+          'ApnaSaath collects your name, contact details, PAN, bank account details, and approximate GPS coordinates to group nearby askers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles in this prototype.',
           'Your exact street address is not published on borrower cards, and no real financial or identity documents are processed.'
         ],
         bullets: [
@@ -32,7 +32,7 @@
       hi: {
         title: 'गोपनीयता नीति (Privacy Policy)',
         paras: [
-          'ApnaSaath इस प्रोटोटाइप में आपका नाम, मोबाइल और GPS स्थान आपके आसपास के अनुरोधकर्ताओं को लोकल (0–10 किमी), नज़दीकी (11–30 किमी) और बाहरी (>30 किमी) सर्कल में दिखाने के लिए उपयोग करता है।',
+          'ApnaSaath इस प्रोटोटाइप में आपका नाम, संपर्क विवरण, PAN, बैंक विवरण और GPS स्थान लोकल (0–10 किमी), नज़दीकी (11–30 किमी) और बाहरी (>30 किमी) सर्कल दिखाने के लिए उपयोग करता है।',
           'सार्वजनिक कार्ड पर पूरा पता नहीं दिखाया जाता और कोई वास्तविक बैंक या पहचान दस्तावेज़ नहीं लिया जाता।'
         ],
         bullets: [
@@ -44,7 +44,7 @@
       mr: {
         title: 'गोपनीयता धोरण (Privacy Policy)',
         paras: [
-          'या प्रोटोटाइपमध्ये तुमचे नाव, मोबाईल आणि GPS स्थान तुमच्या जवळचे विनंतीदार लोकल (0–10 किमी), जवळचे (11–30 किमी) आणि बाहेरील (>30 किमी) सर्कलमध्ये दाखवण्यासाठी वापरले जाते.',
+          'या प्रोटोटाइपमध्ये तुमचे नाव, संपर्क तपशील, PAN, बँक तपशील आणि GPS स्थान लोकल (0–10 किमी), जवळचे (11–30 किमी) आणि बाहेरील (>30 किमी) सर्कल दाखवण्यासाठी वापरले जाते.',
           'सार्वजनिक कार्डवर संपूर्ण पत्ता दाखवला जात नाही आणि कोणतीही खरी बँक किंवा ओळख कागदपत्रे घेतली जात नाहीत.'
         ],
         bullets: [
@@ -96,10 +96,29 @@
 
   const I18N = {
     en: {
+      signInTab: 'Sign In',
+      registerTab: 'Register',
       fullName: 'Full name',
       namePlaceholder: 'e.g. Asha Patil',
+      mobileOrEmail: 'Mobile number or Email',
+      mobileOrEmailPlaceholder: '10-digit mobile or email@example.com',
       mobile: 'Mobile number',
       mobilePlaceholder: '10-digit number',
+      email: 'Email address',
+      emailPlaceholder: 'asha@example.com',
+      password: 'Password',
+      passwordPlaceholder: 'Enter password',
+      totpCode: 'TOTP code',
+      totpPlaceholder: '6-digit TOTP code',
+      panLabel: 'PAN number',
+      panPlaceholder: 'ABCDE1234F',
+      bankSection: 'Bank account details',
+      bankName: 'Bank name',
+      bankNamePlaceholder: 'e.g. State Bank of India',
+      accountNo: 'Account number',
+      accountNoPlaceholder: 'Account number',
+      ifscCode: 'IFSC code',
+      ifscPlaceholder: 'e.g. SBIN0001234',
       language: 'Language',
       privacyLink: 'Privacy Policy',
       termsLink: 'Terms of Use',
@@ -108,11 +127,11 @@
       acceptBothSuffix: 'for ApnaSaath.',
       acceptAndClose: 'Accept & Close',
       closeBtn: 'Close',
-      getOtp: 'Get OTP',
-      verifyLogin: 'Verify and log in',
-      useCode: 'Use code',
+      signInBtn: 'Sign In with TOTP',
+      registerBtn: 'Complete Registration',
+      useTotp: 'Use sample TOTP',
       demoAccount: 'Try with a demo account',
-      prototypeNote: 'Prototype with sample data. No SMS is sent and no real money moves.',
+      prototypeNote: 'Prototype with sample data. No real money moves.',
       namaste: 'Namaste',
       lentSummaryTitle: 'Money you have lent',
       receivedBack: 'Received back',
@@ -251,10 +270,29 @@
       resetDemo: 'Reset demo data'
     },
     hi: {
+      signInTab: 'साइन इन',
+      registerTab: 'रजिस्टर करें',
       fullName: 'पूरा नाम',
       namePlaceholder: 'उदा. आशा पाटिल',
+      mobileOrEmail: 'मोबाइल नंबर या ईमेल',
+      mobileOrEmailPlaceholder: '10 अंकों का मोबाइल या email@example.com',
       mobile: 'मोबाइल नंबर',
       mobilePlaceholder: '10 अंकों का नंबर',
+      email: 'ईमेल पता',
+      emailPlaceholder: 'asha@example.com',
+      password: 'पासवर्ड',
+      passwordPlaceholder: 'पासवर्ड दर्ज करें',
+      totpCode: 'TOTP कोड',
+      totpPlaceholder: '6 अंकों का TOTP कोड',
+      panLabel: 'PAN नंबर',
+      panPlaceholder: 'ABCDE1234F',
+      bankSection: 'बैंक खाता विवरण',
+      bankName: 'बैंक का नाम',
+      bankNamePlaceholder: 'उदा. स्टेट बैंक ऑफ इंडिया',
+      accountNo: 'खाता संख्या',
+      accountNoPlaceholder: 'खाता संख्या',
+      ifscCode: 'IFSC कोड',
+      ifscPlaceholder: 'उदा. SBIN0001234',
       language: 'भाषा',
       privacyLink: 'गोपनीयता नीति',
       termsLink: 'उपयोग की शर्तें',
@@ -263,11 +301,11 @@
       acceptBothSuffix: 'पढ़ ली हैं और स्वीकार करता/करती हूँ।',
       acceptAndClose: 'स्वीकार करें और बंद करें',
       closeBtn: 'बंद करें',
-      getOtp: 'OTP प्राप्त करें',
-      verifyLogin: 'OTP सत्यापित करें और लॉगिन करें',
-      useCode: 'कोड भरें',
+      signInBtn: 'TOTP के साथ साइन इन करें',
+      registerBtn: 'रजिस्ट्रेशन पूरा करें',
+      useTotp: 'सैंपल TOTP भरें',
       demoAccount: 'डेमो खाते से आज़माएँ',
-      prototypeNote: 'सैंपल डेटा के साथ प्रोटोटाइप। कोई SMS नहीं भेजा जाता और वास्तविक पैसा नहीं चलता।',
+      prototypeNote: 'सैंपल डेटा के साथ प्रोटोटाइप। कोई वास्तविक पैसा नहीं चलता।',
       namaste: 'नमस्ते',
       lentSummaryTitle: 'आपके द्वारा दी गई राशि',
       receivedBack: 'वापस मिली राशि',
@@ -406,10 +444,29 @@
       resetDemo: 'डेमो डेटा रीसेट करें'
     },
     mr: {
+      signInTab: 'साइन इन',
+      registerTab: 'नोंदणी करा',
       fullName: 'पूर्ण नाव',
       namePlaceholder: 'उदा. आशा पाटील',
+      mobileOrEmail: 'मोबाईल क्रमांक किंवा ईमेल',
+      mobileOrEmailPlaceholder: '१० अंकी मोबाईल किंवा email@example.com',
       mobile: 'मोबाईल क्रमांक',
       mobilePlaceholder: '१० अंकी क्रमांक',
+      email: 'ईमेल पत्ता',
+      emailPlaceholder: 'asha@example.com',
+      password: 'पासवर्ड',
+      passwordPlaceholder: 'पासवर्ड टाका',
+      totpCode: 'TOTP कोड',
+      totpPlaceholder: '६ अंकी TOTP कोड',
+      panLabel: 'PAN क्रमांक',
+      panPlaceholder: 'ABCDE1234F',
+      bankSection: 'बँक खाते तपशील',
+      bankName: 'बँकेचे नाव',
+      bankNamePlaceholder: 'उदा. स्टेट बँक ऑफ इंडिया',
+      accountNo: 'खाते क्रमांक',
+      accountNoPlaceholder: 'खाते क्रमांक',
+      ifscCode: 'IFSC कोड',
+      ifscPlaceholder: 'उदा. SBIN0001234',
       language: 'भाषा',
       privacyLink: 'गोपनीयता धोरण',
       termsLink: 'वापराच्या अटी',
@@ -418,9 +475,9 @@
       acceptBothSuffix: 'वाचले/वाचल्या आहेत आणि मान्य करतो/करते.',
       acceptAndClose: 'मान्य करा व बंद करा',
       closeBtn: 'बंद करा',
-      getOtp: 'OTP मिळवा',
-      verifyLogin: 'OTP तपासा आणि लॉगिन करा',
-      useCode: 'कोड भरा',
+      signInBtn: 'TOTP सह साइन इन करा',
+      registerBtn: 'नोंदणी पूर्ण करा',
+      useTotp: 'सॅम्पल TOTP भरा',
       demoAccount: 'डेमो खात्याने वापरून पहा',
       prototypeNote: 'सॅम्पल डेटासह प्रोटोटाइप. कोणताही SMS पाठवला जात नाही आणि प्रत्यक्ष पैसे फिरत नाहीत.',
       namaste: 'नमस्कार',
@@ -594,7 +651,6 @@
 
   const PROOFS = ['Mobile number', 'Identity (KYC)', 'Address visit', 'Bank statement', 'Work or business proof'];
 
-  /* Relative offsets (dLat, dLng) place askers inside ≤10 km, 11–30 km, and >30 km rings around your GPS position */
   const PROFILES = [
     {
       id: 'sunita', name: 'Sunita Jadhav', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
@@ -802,10 +858,11 @@
 
   /* ================= 3. Saved state & Distance Circle Logic ================= */
 
-  const KEY = 'apnasaath-lend-v5';
+  const KEY = 'apnasaath-lend-v6';
   const blank = () => ({
     user: null,
     loggedIn: false,
+    authMode: 'signin', // 'signin' | 'register'
     termsAccepted: false,
     lang: 'en',
     gps: { lat: DEFAULT_GPS.lat, lng: DEFAULT_GPS.lng, status: 'default', coordsText: '17.6599° N, 75.9064° E' },
@@ -1088,7 +1145,6 @@
       attribution: '&copy; OpenStreetMap'
     }).addTo(mapInstance);
 
-    // Outer circle (30 km = Nearby boundary) and inner circle (10 km = Local boundary)
     const nearbyCircle = L.circle(center, {
       radius: DIST_BANDS.nearbyMaxKm * 1000,
       color: '#9a5b00',
@@ -1182,52 +1238,78 @@
 
   const screens = {};
 
-  screens.login = () => ({
-    html: `<div class="login">
-      <div class="login-hero">
-        <svg viewBox="0 0 150 150" aria-hidden="true">
-          <circle class="ring" cx="75" cy="75" r="68" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 7"/>
-          <circle class="ring" cx="75" cy="75" r="47" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-          <circle class="ring" cx="75" cy="75" r="26" fill="#f2a31b"/>
-          <circle cx="75" cy="28" r="8" fill="#fff"/><circle cx="116" cy="98" r="8" fill="#fff"/><circle cx="23" cy="119" r="8" fill="#fff"/><circle cx="75" cy="75" r="9" fill="#24327a"/>
-        </svg>
-        <h1 lang="hi">अपना साथ</h1><p class="en">ApnaSaath</p><p>Apne log, apna bharosa</p>
-      </div>
-      <div class="weave"></div>
-      <form id="loginForm" novalidate>
-        <label class="field"><span>${esc(t('fullName'))}</span><input name="name" autocomplete="name" maxlength="50" placeholder="${esc(t('namePlaceholder'))}" value="${esc(S.user ? S.user.name : '')}"></label>
-        <label class="field"><span>${esc(t('mobile'))}</span><input name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="${esc(t('mobilePlaceholder'))}" value="${esc(S.user ? S.user.mobile : '')}"></label>
-        <label class="field"><span>${esc(t('language'))}</span><select id="loginLang" name="lang">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+  screens.login = () => {
+    const isRegister = S.authMode === 'register';
+    const u = S.user || {};
 
-        <div class="terms-box">
-          <label class="check" style="padding-bottom:2px">
-            <input type="checkbox" id="acceptTermsBox" ${S.termsAccepted ? 'checked' : ''}>
-            <span>
-              ${esc(t('acceptBothPrefix'))}
-              <button type="button" class="link-btn" data-legal="privacy">${esc(t('privacyLink'))}</button>
-              ${esc(t('andWord'))}
-              <button type="button" class="link-btn" data-legal="terms">${esc(t('termsLink'))}</button>
-              ${esc(t('acceptBothSuffix'))}
-            </span>
-          </label>
-          <p class="terms-note">${esc(t('gpsActive'))}</p>
+    return {
+      html: `<div class="login">
+        <div class="login-hero">
+          <svg viewBox="0 0 150 150" aria-hidden="true">
+            <circle class="ring" cx="75" cy="75" r="68" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 7"/>
+            <circle class="ring" cx="75" cy="75" r="47" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+            <circle class="ring" cx="75" cy="75" r="26" fill="#f2a31b"/>
+            <circle cx="75" cy="28" r="8" fill="#fff"/><circle cx="116" cy="98" r="8" fill="#fff"/><circle cx="23" cy="119" r="8" fill="#fff"/><circle cx="75" cy="75" r="9" fill="#24327a"/>
+          </svg>
+          <h1 lang="hi">अपना साथ</h1><p class="en">ApnaSaath</p><p>Apne log, apna bharosa</p>
         </div>
-
-        <div id="otpBox" hidden>
-          <div class="otp-top">
-            <p class="notice info" id="otpHint"></p>
-            <button class="btn ghost small-btn" type="button" id="fillOtpBtn">${esc(t('useCode'))}</button>
+        <div class="weave"></div>
+        <form id="authForm" novalidate>
+          <div class="segmented auth-switch" role="group" aria-label="Account mode">
+            <button type="button" data-auth-mode="signin" aria-pressed="${!isRegister}">${esc(t('signInTab'))}</button>
+            <button type="button" data-auth-mode="register" aria-pressed="${isRegister}">${esc(t('registerTab'))}</button>
           </div>
-          <label class="field"><span>OTP</span><input name="otp" inputmode="numeric" maxlength="4" autocomplete="one-time-code"></label>
-        </div>
-        <p class="error" id="loginError" role="alert"></p>
-        <button class="btn" type="submit" id="loginBtn">${esc(t('getOtp'))}</button>
-        <button class="btn ghost" type="button" data-action="demo" style="margin-top:10px">${esc(t('demoAccount'))}</button>
-        <p class="small muted" style="margin-top:14px;text-align:center">${esc(t('prototypeNote'))}</p>
-      </form>
-    </div>`,
-    after: bindLogin
-  });
+
+          ${isRegister ? `
+            <label class="field"><span>${esc(t('fullName'))}</span><input name="name" autocomplete="name" maxlength="60" placeholder="${esc(t('namePlaceholder'))}" value="${esc(u.name || '')}"></label>
+            <div class="grid-2">
+              <label class="field"><span>${esc(t('mobile'))}</span><input name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="${esc(t('mobilePlaceholder'))}" value="${esc(u.mobile || '')}"></label>
+              <label class="field"><span>${esc(t('email'))}</span><input name="email" type="email" autocomplete="email" maxlength="80" placeholder="${esc(t('emailPlaceholder'))}" value="${esc(u.email || '')}"></label>
+            </div>
+            <label class="field"><span>${esc(t('language'))}</span><select id="authLang" name="lang">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+            <label class="field"><span>${esc(t('panLabel'))}</span><input name="pan" maxlength="10" style="text-transform:uppercase" placeholder="${esc(t('panPlaceholder'))}" value="${esc(u.pan || '')}"></label>
+
+            <div class="section-sub">${esc(t('bankSection'))}</div>
+            <label class="field"><span>${esc(t('bankName'))}</span><input name="bankName" maxlength="60" placeholder="${esc(t('bankNamePlaceholder'))}" value="${esc(u.bankName || '')}"></label>
+            <div class="grid-2">
+              <label class="field"><span>${esc(t('accountNo'))}</span><input name="accountNo" inputmode="numeric" maxlength="20" placeholder="${esc(t('accountNoPlaceholder'))}" value="${esc(u.accountNo || '')}"></label>
+              <label class="field"><span>${esc(t('ifscCode'))}</span><input name="ifsc" maxlength="11" style="text-transform:uppercase" placeholder="${esc(t('ifscPlaceholder'))}" value="${esc(u.ifsc || '')}"></label>
+            </div>
+          ` : `
+            <label class="field"><span>${esc(t('mobileOrEmail'))}</span><input name="identifier" autocomplete="username" maxlength="80" placeholder="${esc(t('mobileOrEmailPlaceholder'))}" value="${esc(u.mobile || u.email || '')}"></label>
+            <label class="field"><span>${esc(t('password'))}</span><input name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="${esc(t('passwordPlaceholder'))}"></label>
+            <label class="field"><span>${esc(t('language'))}</span><select id="authLang" name="lang">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+
+            <div class="totp-bar">
+              <span class="notice info" style="padding:8px 10px;font-size:.84rem">${esc(t('totpCode'))}: <b>482910</b></span>
+              <button type="button" class="btn ghost small-btn" id="fillTotpBtn">${esc(t('useTotp'))}</button>
+            </div>
+            <label class="field"><span>${esc(t('totpCode'))}</span><input name="totp" class="num" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="${esc(t('totpPlaceholder'))}"></label>
+          `}
+
+          <div class="terms-box">
+            <label class="check" style="padding-bottom:2px">
+              <input type="checkbox" id="acceptTermsBox" ${S.termsAccepted ? 'checked' : ''}>
+              <span>
+                ${esc(t('acceptBothPrefix'))}
+                <button type="button" class="link-btn" data-legal="privacy">${esc(t('privacyLink'))}</button>
+                ${esc(t('andWord'))}
+                <button type="button" class="link-btn" data-legal="terms">${esc(t('termsLink'))}</button>
+                ${esc(t('acceptBothSuffix'))}
+              </span>
+            </label>
+            <p class="terms-note">${esc(t('gpsActive'))}</p>
+          </div>
+
+          <p class="error" id="authError" role="alert"></p>
+          <button class="btn" type="submit" id="authSubmitBtn">${esc(isRegister ? t('registerBtn') : t('signInBtn'))}</button>
+          <button class="btn ghost" type="button" data-action="demo" style="margin-top:10px">${esc(t('demoAccount'))}</button>
+          <p class="small muted" style="margin-top:14px;text-align:center">${esc(t('prototypeNote'))}</p>
+        </form>
+      </div>`,
+      after: bindAuthForm
+    };
+  };
 
   screens.home = () => {
     const lent = S.loans.filter(l => l.side === 'lent');
@@ -1546,37 +1628,50 @@
       }).join('')}</div>`
   });
 
-  screens.account = () => ({
-    title: t('accountTitle'), back: true,
-    html: `<div class="stack">
-      <div class="card"><div class="profile-head">${avatar(S.user.name, 'person', 'lg')}<div><h2>${esc(S.user.name)}</h2><p class="muted">${esc(t('lenderAccount'))}</p></div></div></div>
-      <div class="card">
-        <h3>${esc(t('settingsTitle'))}</h3>
-        <label class="field" style="margin-top:10px"><span>${esc(t('language'))}</span>
-          <select id="accountLangSelect">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select>
-        </label>
-        <p class="small muted" style="margin-bottom:8px">${esc(t('circleRuleNote'))}</p>
-        <div class="btn-row">
-          <button class="btn ghost small-btn" type="button" data-legal="privacy">${esc(t('privacyLink'))}</button>
-          <button class="btn ghost small-btn" type="button" data-legal="terms">${esc(t('termsLink'))}</button>
+  screens.account = () => {
+    const u = S.user || {};
+    return {
+      title: t('accountTitle'), back: true,
+      html: `<div class="stack">
+        <div class="card"><div class="profile-head">${avatar(u.name || 'Member', 'person', 'lg')}<div><h2>${esc(u.name || 'Member')}</h2><p class="muted">${esc(t('lenderAccount'))}</p></div></div></div>
+        <div class="card">
+          <h3>${esc(t('settingsTitle'))}</h3>
+          <label class="field" style="margin-top:10px"><span>${esc(t('language'))}</span>
+            <select id="accountLangSelect">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select>
+          </label>
+          <p class="small muted" style="margin-bottom:8px">${esc(t('circleRuleNote'))}</p>
+          <div class="btn-row">
+            <button class="btn ghost small-btn" type="button" data-legal="privacy">${esc(t('privacyLink'))}</button>
+            <button class="btn ghost small-btn" type="button" data-legal="terms">${esc(t('termsLink'))}</button>
+          </div>
         </div>
-      </div>
-      <div class="card">${kv(esc(t('mobile')), '+91 ' + esc(S.user.mobile))}${kv('GPS', esc(S.gps.coordsText))}${kv(esc(t('loansGiven')), S.loans.length)}${kv(esc(t('acceptedTerms')), esc(t('privacyAndLegal')))}</div>
-      <div class="card"><h3>${esc(t('safetyRulesTitle'))}</h3><ul class="risks" style="margin-top:6px"><li>${esc(t('circleRuleNote'))}</li><li>${inr(LIMIT.perBorrower)}</li><li>${LEGAL_DOCS.terms[S.lang].paras[0]}</li></ul></div>
-      <button class="btn ghost" data-action="logout">${esc(t('logout'))}</button>
-      <button class="btn ghost" data-action="reset">${esc(t('resetDemo'))}</button></div>`,
-    after() {
-      const sel = $('#accountLangSelect');
-      if (sel) {
-        sel.addEventListener('change', e => {
-          S.lang = e.target.value;
-          save();
-          render();
-          toast(`${t('language')}: ${LANGS[S.lang]}`);
-        });
+        <div class="card">
+          ${u.mobile ? kv(esc(t('mobile')), '+91 ' + esc(u.mobile)) : ''}
+          ${u.email ? kv(esc(t('email')), esc(u.email)) : ''}
+          ${u.pan ? kv(esc(t('panLabel')), esc(u.pan)) : ''}
+          ${u.bankName ? kv(esc(t('bankName')), esc(u.bankName)) : ''}
+          ${u.accountNo ? kv(esc(t('accountNo')), esc(u.accountNo)) : ''}
+          ${u.ifsc ? kv(esc(t('ifscCode')), esc(u.ifsc)) : ''}
+          ${kv('GPS', esc(S.gps.coordsText))}
+          ${kv(esc(t('loansGiven')), S.loans.length)}
+          ${kv(esc(t('acceptedTerms')), esc(t('privacyAndLegal')))}
+        </div>
+        <div class="card"><h3>${esc(t('safetyRulesTitle'))}</h3><ul class="risks" style="margin-top:6px"><li>${esc(t('circleRuleNote'))}</li><li>${inr(LIMIT.perBorrower)}</li><li>${LEGAL_DOCS.terms[S.lang].paras[0]}</li></ul></div>
+        <button class="btn ghost" data-action="logout">${esc(t('logout'))}</button>
+        <button class="btn ghost" data-action="reset">${esc(t('resetDemo'))}</button></div>`,
+      after() {
+        const sel = $('#accountLangSelect');
+        if (sel) {
+          sel.addEventListener('change', e => {
+            S.lang = e.target.value;
+            save();
+            render();
+            toast(`${t('language')}: ${LANGS[S.lang]}`);
+          });
+        }
       }
-    }
-  });
+    };
+  };
 
   screens.notFound = () => ({ title: '404', back: true, tab: 'home', html: empty(t('accountTitle'), t('prototypeNote'), '#/home', t('tabHome')) });
 
@@ -1631,8 +1726,10 @@
     toastTimer = setTimeout(() => tEl.classList.remove('show'), 2400);
   }
 
-  function login(user) {
-    if (!S.user || S.user.mobile !== user.mobile || S.user.name !== user.name) {
+  function completeAuth(userObj) {
+    const prevKey = S.user ? (S.user.mobile || S.user.email || S.user.name) : '';
+    const nextKey = userObj.mobile || userObj.email || userObj.name;
+    if (!S.user || prevKey !== nextKey || S.user.name !== userObj.name) {
       const currentLang = S.lang;
       const currentGps = S.gps;
       const currentTerms = S.termsAccepted;
@@ -1642,21 +1739,29 @@
       S.gps = currentGps;
       S.termsAccepted = currentTerms;
       S.chats = currentChats;
-      S.loans = seedLoans(user.name);
+      S.loans = seedLoans(userObj.name);
     }
     S.termsAccepted = true;
-    S.user = user;
+    S.user = Object.assign({}, S.user || {}, userObj);
     S.loggedIn = true;
     save();
     location.replace('#/home');
     syncGpsAutomatically();
   }
 
-  function bindLogin() {
-    const f = $('#loginForm');
-    let otp = null, sentTo = null;
+  function bindAuthForm() {
+    const f = $('#authForm');
+    if (!f) return;
 
-    const langSel = $('#loginLang');
+    $$('[data-auth-mode]', f).forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.authMode = btn.dataset.authMode;
+        save();
+        render();
+      });
+    });
+
+    const langSel = $('#authLang');
     if (langSel) {
       langSel.addEventListener('change', e => {
         S.lang = e.target.value;
@@ -1673,39 +1778,87 @@
       });
     }
 
-    const fillBtn = $('#fillOtpBtn');
-    if (fillBtn) {
-      fillBtn.addEventListener('click', () => {
-        if (!otp) return;
-        f.elements.otp.value = otp;
-        $('#loginError').textContent = '';
+    const fillTotpBtn = $('#fillTotpBtn');
+    if (fillTotpBtn && f.elements.totp) {
+      fillTotpBtn.addEventListener('click', () => {
+        f.elements.totp.value = '482910';
+        $('#authError').textContent = '';
       });
     }
 
     f.addEventListener('submit', e => {
       e.preventDefault();
-      const name = f.elements.name.value.trim().replace(/\s+/g, ' ');
-      const mobile = f.elements.mobile.value.trim();
-      const checked = $('#acceptTermsBox') && $('#acceptTermsBox').checked;
-      const error = $('#loginError');
+      const error = $('#authError');
       error.textContent = '';
+      const checked = $('#acceptTermsBox') && $('#acceptTermsBox').checked;
 
-      if (name.length < 3) { error.textContent = `${esc(t('fullName'))} (3+)`; return; }
-      if (!/^[6-9]\d{9}$/.test(mobile)) { error.textContent = `${esc(t('mobile'))} (10)`; return; }
-      if (!checked) { error.textContent = `${esc(t('acceptBothPrefix'))} ${esc(t('privacyLink'))} ${esc(t('andWord'))} ${esc(t('termsLink'))}.`; return; }
+      if (S.authMode === 'register') {
+        const name = f.elements.name.value.trim().replace(/\s+/g, ' ');
+        const mobile = f.elements.mobile.value.trim();
+        const email = f.elements.email.value.trim();
+        const pan = f.elements.pan.value.trim().toUpperCase();
+        const bankName = f.elements.bankName.value.trim();
+        const accountNo = f.elements.accountNo.value.trim();
+        const ifsc = f.elements.ifsc.value.trim().toUpperCase();
 
-      if (!otp || sentTo !== mobile) {
-        otp = String(Math.floor(1000 + Math.random() * 9000));
-        sentTo = mobile;
-        $('#otpBox').hidden = false;
-        $('#otpHint').innerHTML = `OTP: <b>${otp}</b>`;
-        $('#loginBtn').textContent = t('verifyLogin');
-        f.elements.otp.value = '';
-        f.elements.otp.focus();
-        return;
+        if (name.length < 3) { error.textContent = `${esc(t('fullName'))} (3+)`; return; }
+        if (!/^[6-9]\d{9}$/.test(mobile) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          error.textContent = `${esc(t('mobile'))} / ${esc(t('email'))}`;
+          return;
+        }
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) {
+          error.textContent = `${esc(t('panLabel'))} (e.g. ABCDE1234F)`;
+          return;
+        }
+        if (bankName.length < 2 || accountNo.length < 6 || !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
+          error.textContent = `${esc(t('bankSection'))} (${esc(t('bankName'))}, ${esc(t('accountNo'))}, ${esc(t('ifscCode'))})`;
+          return;
+        }
+        if (!checked) {
+          error.textContent = `${esc(t('acceptBothPrefix'))} ${esc(t('privacyLink'))} ${esc(t('andWord'))} ${esc(t('termsLink'))}.`;
+          return;
+        }
+
+        completeAuth({
+          name,
+          mobile: /^[6-9]\d{9}$/.test(mobile) ? mobile : '',
+          email,
+          pan,
+          bankName,
+          accountNo,
+          ifsc
+        });
+      } else {
+        const identifier = f.elements.identifier.value.trim();
+        const password = f.elements.password.value;
+        const totp = f.elements.totp.value.trim();
+
+        const isMobile = /^[6-9]\d{9}$/.test(identifier);
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+        if (!isMobile && !isEmail) {
+          error.textContent = `${esc(t('mobileOrEmail'))}`;
+          return;
+        }
+        if (password.length < 4) {
+          error.textContent = `${esc(t('password'))} (4+)`;
+          return;
+        }
+        if (!/^\d{6}$/.test(totp)) {
+          error.textContent = `${esc(t('totpCode'))} (6)`;
+          return;
+        }
+        if (!checked) {
+          error.textContent = `${esc(t('acceptBothPrefix'))} ${esc(t('privacyLink'))} ${esc(t('andWord'))} ${esc(t('termsLink'))}.`;
+          return;
+        }
+
+        const existingName = (S.user && S.user.name) ? S.user.name : 'Asha Patil';
+        completeAuth({
+          name: existingName,
+          mobile: isMobile ? identifier : (S.user && S.user.mobile) || '9000000000',
+          email: isEmail ? identifier : (S.user && S.user.email) || ''
+        });
       }
-      if (f.elements.otp.value.trim() !== otp) { error.textContent = 'OTP'; return; }
-      login({ name, mobile });
     });
   }
 
@@ -1718,7 +1871,7 @@
   }
 
   const actions = {
-    demo: () => login({ name: 'Asha Patil', mobile: '9000000000' }),
+    demo: () => completeAuth({ name: 'Asha Patil', mobile: '9000000000', email: 'asha.patil@example.com' }),
     back: () => { if (depth > 0) history.back(); else location.hash = '#/home'; },
     jump: () => $('#request').scrollIntoView({ behavior: 'smooth', block: 'start' }),
     toggleLoanChat: el => {
@@ -1741,8 +1894,8 @@
     logout: () => { S.loggedIn = false; save(); location.hash = '#/login'; },
     reset: () => {
       if (!window.confirm(t('resetDemo') + '?')) return;
-      const user = S.user, lang = S.lang, gps = S.gps, terms = S.termsAccepted;
-      S = blank(); S.user = user; S.lang = lang; S.gps = gps; S.termsAccepted = terms; S.loggedIn = true; S.loans = seedLoans(user.name); save();
+      const user = S.user, lang = S.lang, gps = S.gps, terms = S.termsAccepted, authMode = S.authMode;
+      S = blank(); S.user = user; S.lang = lang; S.gps = gps; S.termsAccepted = terms; S.authMode = authMode; S.loggedIn = true; S.loans = seedLoans(user.name); save();
       location.hash = '#/home'; toast(t('resetDemo'));
     }
   };
