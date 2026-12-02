@@ -7,6 +7,7 @@
   /* ================= 1. Rules, languages and sample data ================= */
 
   const LIMIT = { perBorrower: 50000, borrowerTotal: 1000000, months: 36, minLend: 1000 };
+  const DIST_BANDS = { localMaxKm: 10, nearbyMaxKm: 30 };
 
   const LANGS = {
     en: 'English',
@@ -19,36 +20,36 @@
       en: {
         title: 'Privacy Policy',
         paras: [
-          'ApnaSaath collects your name, mobile number and approximate GPS coordinates solely to organize nearby lending circles and display sample community records in this prototype.',
+          'ApnaSaath collects your name, mobile number and approximate GPS coordinates to group nearby askers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles around your location.',
           'Your exact street address is not published on borrower cards, and no real financial or identity documents are processed.'
         ],
         bullets: [
           'Data stays in your browser local storage unless reset.',
-          'GPS coordinates are used only to map nearby sample askers relative to your location.',
-          'You can review or update your language preference inside My account.'
+          'Circle radius rules: Local = up to 10 km, Nearby = 11–30 km, Outside = above 30 km from your GPS position.',
+          'You can change your language anytime inside My account.'
         ]
       },
       hi: {
         title: 'गोपनीयता नीति (Privacy Policy)',
         paras: [
-          'ApnaSaath इस प्रोटोटाइप में आपका नाम, मोबाइल नंबर और अनुमानित GPS स्थान केवल पास के सर्कल दिखाने और सैंपल डेटा व्यवस्थित करने के लिए उपयोग करता है।',
+          'ApnaSaath इस प्रोटोटाइप में आपका नाम, मोबाइल और GPS स्थान आपके आसपास के अनुरोधकर्ताओं को लोकल (0–10 किमी), नज़दीकी (11–30 किमी) और बाहरी (>30 किमी) सर्कल में दिखाने के लिए उपयोग करता है।',
           'सार्वजनिक कार्ड पर पूरा पता नहीं दिखाया जाता और कोई वास्तविक बैंक या पहचान दस्तावेज़ नहीं लिया जाता।'
         ],
         bullets: [
           'डेटा रीसेट होने तक आपके ब्राउज़र में सहेजा जाता है।',
-          'GPS का उपयोग आपके स्थान के आसपास सैंपल अनुरोधकर्ता दिखाने के लिए होता है।',
+          'सर्कल दूरी नियम: लोकल = 0–10 किमी, नज़दीकी = 11–30 किमी, बाहरी = 30 किमी से अधिक।',
           'आप माय अकाउंट से कभी भी भाषा बदल सकते हैं।'
         ]
       },
       mr: {
         title: 'गोपनीयता धोरण (Privacy Policy)',
         paras: [
-          'या प्रोटोटाइपमध्ये तुमचे नाव, मोबाईल क्रमांक आणि अंदाजे GPS लोकेशन फक्त जवळचे सर्कल दाखवण्यासाठी आणि सॅम्पल माहिती मांडण्यासाठी वापरले जाते.',
+          'या प्रोटोटाइपमध्ये तुमचे नाव, मोबाईल आणि GPS स्थान तुमच्या जवळचे विनंतीदार लोकल (0–10 किमी), जवळचे (11–30 किमी) आणि बाहेरील (>30 किमी) सर्कलमध्ये दाखवण्यासाठी वापरले जाते.',
           'सार्वजनिक कार्डवर संपूर्ण पत्ता दाखवला जात नाही आणि कोणतीही खरी बँक किंवा ओळख कागदपत्रे घेतली जात नाहीत.'
         ],
         bullets: [
           'डेटा रीसेट होईपर्यंत तुमच्या ब्राउझरमध्ये राहतो.',
-          'तुमच्या स्थानाभोवती सॅम्पल विनंतीदार दाखवण्यासाठी GPS वापरले जाते.',
+          'सर्कल अंतर नियम: लोकल = 0–10 किमी, जवळचे = 11–30 किमी, बाहेरील = 30 किमीपेक्षा जास्त.',
           'माय अकाउंटमधून तुम्ही कधीही भाषा बदलू शकता.'
         ]
       }
@@ -61,8 +62,8 @@
           'Local shop perks are independent promotional offers and never count as loan principal or interest repayment.'
         ],
         bullets: [
+          'Circle definitions: Local = up to 10 km, Nearby = 11–30 km, Outside = above 30 km from your GPS location.',
           'Maximum lending limit per borrower is ₹50,000 in this prototype.',
-          'Review each borrower’s income, expenses, repayment strip and risk notes before signing an agreement.',
           'Typing your full name on an agreement records a demo consent entry in this prototype.'
         ]
       },
@@ -73,8 +74,8 @@
           'दुकानों के पर्क्स अलग प्रमोशनल ऑफ़र हैं और लोन के मूलधन या ब्याज की वापसी के रूप में नहीं गिने जाते।'
         ],
         bullets: [
+          'सर्कल नियम: आपके GPS स्थान से 0–10 किमी लोकल, 11–30 किमी नज़दीकी, और 30 किमी से ऊपर बाहरी।',
           'इस प्रोटोटाइप में प्रति उधारकर्ता अधिकतम सीमा ₹50,000 है।',
-          'अनुबंध पर हस्ताक्षर करने से पहले आय, खर्च, भुगतान इतिहास और जोखिम पढ़ें।',
           'अनुबंध पर अपना पूरा नाम लिखना इस डेमो की सहमति दर्ज करता है।'
         ]
       },
@@ -85,8 +86,8 @@
           'दुकानाचे पर्क्स स्वतंत्र ऑफर्स आहेत आणि ते कर्जाच्या मुद्दलाची किंवा व्याजाची परतफेड मानले जात नाहीत.'
         ],
         bullets: [
+          'सर्कल नियम: तुमच्या GPS स्थानापासून 0–10 किमी लोकल, 11–30 किमी जवळचे, आणि 30 किमीपेक्षा जास्त बाहेरील.',
           'या प्रोटोटाइपमध्ये प्रति कर्जदार कमाल मर्यादा ₹50,000 आहे.',
-          'करारावर सही करण्यापूर्वी उत्पन्न, खर्च, परतफेड इतिहास आणि धोके तपासा.',
           'करारावर पूर्ण नाव लिहिणे ही या डेमोमधील संमती नोंदवते.'
         ]
       }
@@ -126,6 +127,7 @@
       gpsFetching: 'Detecting GPS location...',
       gpsFallback: 'GPS fallback active · Askers mapped around Solapur',
       mapTapHint: 'Tap an asker pin to open their profile. Circle = person, square = business.',
+      circleRuleNote: 'Local: 0–10 km · Nearby: 11–30 km · Outside: >30 km',
       localAsking: 'Asking in your local circle',
       seeAll: 'See all',
       tabHome: 'Home',
@@ -280,6 +282,7 @@
       gpsFetching: 'GPS स्थान लिया जा रहा है...',
       gpsFallback: 'GPS फ़ॉलबैक सक्रिय · सोलापुर के आसपास अनुरोधकर्ता मैप पर',
       mapTapHint: 'प्रोफ़ाइल खोलने के लिए पिन पर टैप करें। गोल = व्यक्ति, चौकोर = व्यवसाय।',
+      circleRuleNote: 'लोकल: 0–10 किमी · नज़दीकी: 11–30 किमी · बाहरी: >30 किमी',
       localAsking: 'आपके लोकल सर्कल में अनुरोध',
       seeAll: 'सभी देखें',
       tabHome: 'होम',
@@ -434,6 +437,7 @@
       gpsFetching: 'GPS स्थान घेत आहोत...',
       gpsFallback: 'GPS उपलब्ध नाही · सोलापूर परिसरात विनंतीदार नकाशावर',
       mapTapHint: 'प्रोफाइल उघडण्यासाठी पिनवर टॅप करा. वर्तुळ = व्यक्ती, चौकोन = व्यवसाय.',
+      circleRuleNote: 'लोकल: 0–10 किमी · जवळचे: 11–30 किमी · बाहेरील: >30 किमी',
       localAsking: 'तुमच्या लोकल सर्कलमधील विनंती',
       seeAll: 'सर्व पहा',
       tabHome: 'होम',
@@ -590,9 +594,10 @@
 
   const PROOFS = ['Mobile number', 'Identity (KYC)', 'Address visit', 'Bank statement', 'Work or business proof'];
 
+  /* Relative offsets (dLat, dLng) place askers inside ≤10 km, 11–30 km, and >30 km rings around your GPS position */
   const PROFILES = [
     {
-      id: 'sunita', name: 'Sunita Jadhav', type: 'person', circle: 'local', area: 'Jule Solapur', dLat: 0.008, dLng: 0.011, work: 'Tailor, 9 years', since: 2023,
+      id: 'sunita', name: 'Sunita Jadhav', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
       about: 'Stitches school uniforms and blouses from home with one helper. Orders rise sharply before the school year.',
       inflow: [24, 26, 23, 31, 38, 42, 27, 28, 29, 33, 35, 34], spend: 19000, emi: 0,
       growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 305000], [2025, 362000]],
@@ -602,7 +607,7 @@
       req: { amount: 40000, title: 'Two second-hand uniform stitching machines', reason: 'I have confirmed uniform orders from two schools for June. Two more machines and a second helper will let me finish them on time instead of turning work away.', use: [['2 industrial machines', 32000], ['Table, motor and fitting', 5000], ['First thread stock', 3000]], rate: 13, months: 12, funded: 15000 }
     },
     {
-      id: 'pawar', name: 'Pawar Shengdana Chutney Unit', type: 'business', circle: 'local', area: 'Budhwar Peth', dLat: 0.013, dLng: -0.007, work: 'Food unit, 6 years', since: 2024,
+      id: 'pawar', name: 'Pawar Shengdana Chutney Unit', type: 'business', area: 'Budhwar Peth', dLat: 0.045, dLng: -0.028, work: 'Food unit, 6 years', since: 2024,
       about: 'Family unit making peanut chutney for local grocers and bus-stand shops.',
       inflow: [88, 92, 85, 90, 96, 94, 99, 108, 112, 138, 142, 120], spend: 76000, emi: 6500,
       growthLabel: 'Yearly turnover', growth: [[2022, 710000], [2023, 880000], [2024, 1040000], [2025, 1265000]],
@@ -612,7 +617,7 @@
       req: { amount: 120000, title: 'Electric groundnut roaster', reason: 'Roasting by hand limits us to 60 kg a day. An electric roaster doubles output and keeps taste even, so we can supply two new wholesale buyers.', use: [['Electric roaster', 95000], ['Wiring and installation', 10000], ['Extra groundnut stock', 15000]], rate: 14, months: 18, funded: 70000 }
     },
     {
-      id: 'imran', name: 'Imran Shaikh', type: 'person', circle: 'local', area: 'Saat Rasta', dLat: -0.006, dLng: -0.012, work: 'Auto-rickshaw driver, 7 years', since: 2024,
+      id: 'imran', name: 'Imran Shaikh', type: 'person', area: 'Saat Rasta', dLat: -0.025, dLng: -0.042, work: 'Auto-rickshaw driver, 7 years', since: 2024,
       about: 'Drives his own auto on station and school routes.',
       inflow: [22, 20, 23, 21, 18, 14, 19, 22, 24, 27, 25, 23], spend: 16500, emi: 2200,
       growthLabel: 'Yearly income', growth: [[2022, 228000], [2023, 241000], [2024, 236000], [2025, 255000]],
@@ -622,7 +627,7 @@
       req: { amount: 35000, title: 'CNG kit service and engine repair', reason: 'The engine needs an overhaul and the CNG cylinder test is due. Without this work the auto cannot stay on the road and I lose my daily earnings.', use: [['Engine overhaul', 22000], ['CNG cylinder test and kit', 9000], ['Permit-related fees', 4000]], rate: 16, months: 12, funded: 8000 }
     },
     {
-      id: 'rangreza', name: 'Rangreza Handloom Chadars', type: 'business', circle: 'local', area: 'Akkalkot Road MIDC', dLat: -0.011, dLng: 0.015, work: 'Weaving unit, 14 years', since: 2023,
+      id: 'rangreza', name: 'Rangreza Handloom Chadars', type: 'business', area: 'Akkalkot Road MIDC', dLat: -0.041, dLng: 0.052, work: 'Weaving unit, 14 years', since: 2023,
       about: 'Weaves cotton chadars and towels on 8 looms for traders in three states.',
       inflow: [310, 290, 335, 360, 300, 270, 285, 330, 390, 455, 470, 410], spend: 292000, emi: 18000,
       growthLabel: 'Yearly turnover', growth: [[2022, 3150000], [2023, 3480000], [2024, 3900000], [2025, 4240000]],
@@ -632,7 +637,7 @@
       req: { amount: 300000, title: 'Yarn stock before wedding season', reason: 'Traders have asked for 2,400 extra chadar sets between January and April. Buying yarn now in bulk lowers our cost and secures these orders.', use: [['Cotton yarn', 240000], ['Dyes and chemicals', 40000], ['Packing material', 20000]], rate: 13, months: 24, funded: 165000 }
     },
     {
-      id: 'anjali', name: 'Anjali Deshmukh', type: 'person', circle: 'local', area: 'Navi Peth', dLat: 0.017, dLng: 0.005, work: 'Home tiffin service, 1 year', since: 2026,
+      id: 'anjali', name: 'Anjali Deshmukh', type: 'person', area: 'Navi Peth', dLat: 0.058, dLng: 0.022, work: 'Home tiffin service, 1 year', since: 2026,
       about: 'Cooks lunch tiffins for students and office staff near Navi Peth.',
       inflow: [6, 8, 9, 11, 10, 12, 14, 15, 15, 17, 18, 18], spend: 7000, emi: 0,
       growthLabel: 'Yearly income', growth: [[2025, 62000], [2026, 153000]],
@@ -642,7 +647,7 @@
       req: { amount: 20000, title: 'Larger cookware and delivery boxes', reason: 'I now get more tiffin requests than my kitchen can handle. Bigger vessels and 30 steel boxes will help me serve a nearby coaching class.', use: [['Large cookware', 9000], ['30 steel tiffin boxes', 8000], ['Gas connection deposit', 3000]], rate: 14, months: 10, funded: 4000 }
     },
     {
-      id: 'kavita', name: 'Kavita Mane', type: 'person', circle: 'nearby', area: 'Mohol', dLat: 0.024, dLng: -0.019, work: 'Dairy farmer, 11 years', since: 2024,
+      id: 'kavita', name: 'Kavita Mane', type: 'person', area: 'Mohol', dLat: 0.145, dLng: -0.095, work: 'Dairy farmer, 11 years', since: 2024,
       about: 'Keeps three buffaloes and sells milk to the village collection centre.',
       inflow: [26, 27, 29, 24, 21, 20, 23, 28, 30, 31, 32, 30], spend: 17500, emi: 0,
       growthLabel: 'Yearly income', growth: [[2022, 232000], [2023, 268000], [2024, 291000], [2025, 322000]],
@@ -652,7 +657,7 @@
       req: { amount: 60000, title: 'One more milking buffalo', reason: 'The collection centre can take more milk. A fourth buffalo adds about 8 litres a day, which covers the instalment with money left over.', use: [['Buffalo (part payment)', 52000], ['Insurance', 3000], ['Starting fodder', 5000]], rate: 13, months: 18, funded: 25000 }
     },
     {
-      id: 'vitthal', name: 'Vitthal Steel Fabrication', type: 'business', circle: 'nearby', area: 'Barshi', dLat: -0.022, dLng: -0.021, work: 'Workshop, 4 years', since: 2025,
+      id: 'vitthal', name: 'Vitthal Steel Fabrication', type: 'business', area: 'Barshi', dLat: -0.155, dLng: -0.115, work: 'Workshop, 4 years', since: 2025,
       about: 'Makes gates, grills and farm trolley parts.',
       inflow: [105, 70, 128, 92, 60, 55, 84, 118, 75, 132, 98, 110], spend: 74000, emi: 9000,
       growthLabel: 'Yearly turnover', growth: [[2022, 640000], [2023, 920000], [2024, 1080000], [2025, 1010000]],
@@ -662,7 +667,7 @@
       req: { amount: 150000, title: 'Pipe bending machine', reason: 'We currently send bending work outside and lose time and margin. Our own machine will help us take bigger gate and shed orders.', use: [['Pipe bending machine', 125000], ['Power connection upgrade', 15000], ['Transport', 10000]], rate: 17, months: 24, funded: 30000 }
     },
     {
-      id: 'mauli', name: 'Mauli Prasad Bhandar', type: 'business', circle: 'nearby', area: 'Pandharpur', dLat: 0.021, dLng: 0.024, work: 'Sweets and prasad shop, 8 years', since: 2025,
+      id: 'mauli', name: 'Mauli Prasad Bhandar', type: 'business', area: 'Pandharpur', dLat: 0.125, dLng: 0.155, work: 'Sweets and prasad shop, 8 years', since: 2025,
       about: 'Sells pedha and prasad packets near the temple road. Sales peak during yatra seasons.',
       inflow: [90, 84, 96, 110, 105, 290, 240, 98, 92, 102, 215, 108], spend: 98000, emi: 0,
       growthLabel: 'Yearly turnover', growth: [[2022, 910000], [2023, 1180000], [2024, 1330000], [2025, 1520000]],
@@ -672,7 +677,7 @@
       req: { amount: 90000, title: 'Stock for the next yatra season', reason: 'Milk, sugar and packing must be booked in advance. Early buying avoids the price jump just before the yatra.', use: [['Milk products and sugar', 65000], ['Packing boxes', 15000], ['Temporary staff', 10000]], rate: 15, months: 9, funded: 20000 }
     },
     {
-      id: 'rohit', name: 'Rohit Gaikwad', type: 'person', circle: 'outside', area: 'Pune', dLat: -0.032, dLng: 0.026, work: 'Mobile repair stall, 2 years', since: 2026,
+      id: 'rohit', name: 'Rohit Gaikwad', type: 'person', area: 'Pune', dLat: -0.275, dLng: 0.215, work: 'Mobile repair stall, 2 years', since: 2026,
       about: 'Runs a small mobile repair stall and sells accessories.',
       inflow: [34, 28, 30, 21, 25, 19, 27, 23, 29, 20, 24, 22], spend: 19500, emi: 3500,
       growthLabel: 'Yearly income', growth: [[2024, 342000], [2025, 306000]],
@@ -682,7 +687,7 @@
       req: { amount: 80000, title: 'Stall expansion and new stock', reason: 'I want to rent the space next to my stall and keep more accessories to increase daily sales.', use: [['Rent deposit', 40000], ['Accessory stock', 30000], ['Display racks', 10000]], rate: 19, months: 12, funded: 6000 }
     },
     {
-      id: 'greenfield', name: 'Greenfield Agro Traders', type: 'business', circle: 'outside', area: 'Latur', dLat: 0.034, dLng: -0.028, work: 'Grain trading, 3 years', since: 2025,
+      id: 'greenfield', name: 'Greenfield Agro Traders', type: 'business', area: 'Latur', dLat: 0.295, dLng: -0.235, work: 'Grain trading, 3 years', since: 2025,
       about: 'Buys pulses from farmers and sells to mills.',
       inflow: [420, 380, 290, 210, 240, 190, 260, 310, 450, 520, 390, 330], spend: 305000, emi: 22000,
       growthLabel: 'Yearly turnover', growth: [[2023, 3600000], [2024, 4300000], [2025, 3990000]],
@@ -739,8 +744,7 @@
   const today = () => iso(new Date());
   const dayDiffFromToday = dueIso => {
     const startNow = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    const dueDt = parseDate(dueIso);
-    return Math.round((dueDt - startNow) / 86400000);
+    return Math.round((parseDate(dueIso) - startNow) / 86400000);
   };
   function addMonths(date, n) {
     const last = new Date(date.getFullYear(), date.getMonth() + n + 1, 0).getDate();
@@ -749,6 +753,15 @@
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const monthLabels = () => Array.from({ length: 12 }, (_, i) => addMonths(new Date(new Date().getFullYear(), new Date().getMonth(), 1), i - 12)
     .toLocaleDateString('en-IN', { month: 'short', year: '2-digit' }));
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const toRad = x => x * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return Number((2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1));
+  }
 
   function emiOf(amount, rate, months) {
     const r = rate / 1200;
@@ -787,9 +800,9 @@
     return { score, label, factors, mean, newEmi, load, onTime, late, missed, total: h.length, onPct: h.length ? Math.round(100 * onTime / h.length) : null };
   }
 
-  /* ================= 3. Saved state ================= */
+  /* ================= 3. Saved state & Distance Circle Logic ================= */
 
-  const KEY = 'apnasaath-lend-v3';
+  const KEY = 'apnasaath-lend-v5';
   const blank = () => ({
     user: null,
     loggedIn: false,
@@ -818,6 +831,16 @@
       lat: Number((baseLat + p.dLat).toFixed(5)),
       lng: Number((baseLng + p.dLng).toFixed(5))
     };
+  }
+
+  function getCircleByDistance(p) {
+    const baseLat = Number.isFinite(S.gps.lat) ? S.gps.lat : DEFAULT_GPS.lat;
+    const baseLng = Number.isFinite(S.gps.lng) ? S.gps.lng : DEFAULT_GPS.lng;
+    const coords = getAskerCoords(p);
+    const km = haversineKm(baseLat, baseLng, coords.lat, coords.lng);
+    if (km <= DIST_BANDS.localMaxKm) return { tier: 'local', km, label: t('local') };
+    if (km <= DIST_BANDS.nearbyMaxKm) return { tier: 'nearby', km, label: t('nearby') };
+    return { tier: 'outside', km, label: t('outsideArea') };
   }
 
   function makeLoan(o) {
@@ -914,7 +937,7 @@
     save();
   }
 
-  /* ================= 4. Legal Modal & Dynamic GPS Map ================= */
+  /* ================= 4. Legal Modal & Map with 10 km / 30 km Circles ================= */
 
   let activeModalDoc = null;
 
@@ -974,8 +997,9 @@
 
   function personRow(p) {
     const c = context(p);
+    const dist = getCircleByDistance(p);
     return `<a class="row" href="#/p/${p.id}">${avatar(p.name, p.type)}
-      <span class="mid"><span class="name">${esc(p.name)}</span><span class="sub">${esc(p.req.title)}</span>${chip(p.circle)} <small class="muted">${esc(p.area)}</small></span>
+      <span class="mid"><span class="name">${esc(p.name)}</span><span class="sub">${esc(p.req.title)}</span>${chip(dist.tier)} <small class="muted">${esc(p.area)}</small></span>
       <span class="end"><b>${inr(p.req.amount)}</b><small>${p.req.rate}${esc(t('aYear'))}</small><small>${c.score} / 100</small></span></a>`;
   }
 
@@ -1058,10 +1082,28 @@
       return;
     }
 
-    mapInstance = L.map(el, { scrollWheelZoom: false }).setView(center, 13);
+    mapInstance = L.map(el, { scrollWheelZoom: false }).setView(center, 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; OpenStreetMap'
+    }).addTo(mapInstance);
+
+    // Outer circle (30 km = Nearby boundary) and inner circle (10 km = Local boundary)
+    const nearbyCircle = L.circle(center, {
+      radius: DIST_BANDS.nearbyMaxKm * 1000,
+      color: '#9a5b00',
+      weight: 1.8,
+      dashArray: '6 5',
+      fillColor: '#fdf0d8',
+      fillOpacity: 0.24
+    }).addTo(mapInstance);
+
+    const localCircle = L.circle(center, {
+      radius: DIST_BANDS.localMaxKm * 1000,
+      color: '#0b7f5f',
+      weight: 2,
+      fillColor: '#e3f4ee',
+      fillOpacity: 0.34
     }).addTo(mapInstance);
 
     L.circleMarker(center, {
@@ -1073,23 +1115,22 @@
     }).addTo(mapInstance).bindPopup(`<strong>${esc(S.user ? S.user.name : 'You')}</strong><br>${esc(S.gps.coordsText)}`);
 
     const pinColor = { local: '#0b7f5f', nearby: '#9a5b00', outside: '#b92f2b' };
-    const bounds = [center];
-
     PROFILES.forEach(p => {
       const pos = getAskerCoords(p);
-      bounds.push([pos.lat, pos.lng]);
+      const dist = getCircleByDistance(p);
       L.circleMarker([pos.lat, pos.lng], {
         radius: 7,
         color: '#ffffff',
         weight: 2,
-        fillColor: pinColor[p.circle] || '#24327a',
-        fillOpacity: 0.94
+        fillColor: pinColor[dist.tier] || '#24327a',
+        fillOpacity: 0.95
       }).addTo(mapInstance).bindPopup(
-        `<strong>${esc(p.name)}</strong><br>${esc(p.area)} · ${inr(p.req.amount)}<br><a href="#/p/${p.id}">${esc(t('seeRequest'))}</a>`
+        `<strong>${esc(p.name)}</strong><br>${esc(p.area)} · ${esc(circleShortLabel(dist.tier))}<br>${inr(p.req.amount)}<br><a href="#/p/${p.id}">${esc(t('seeRequest'))}</a>`
       );
     });
 
-    mapInstance.fitBounds(bounds, { padding: [22, 22], maxZoom: 14 });
+    mapInstance.fitBounds(nearbyCircle.getBounds(), { padding: [14, 14] });
+    void localCircle;
   }
 
   function syncGpsAutomatically() {
@@ -1126,10 +1167,13 @@
         ? `${t('gpsActive')} (${S.gps.coordsText})`
         : `${t('gpsFallback')} (${S.gps.coordsText})`;
 
+    const counts = { local: 0, nearby: 0, outside: 0 };
+    PROFILES.forEach(p => { counts[getCircleByDistance(p).tier] += 1; });
+
     return `<div class="card">
       <span class="gps-status num" id="gpsStatusText">${esc(statusText)}</span>
       <div id="gpsMap" class="map-canvas" aria-label="${esc(t('mapSection'))}"></div>
-      <div class="legend-row">${Object.entries(CIRCLES).map(([k, c]) => `<a class="${k}" href="#/explore/${k}"><b>${esc(circleShortLabel(k))} ${PROFILES.filter(p => p.circle === k).length}</b>${esc(c.where)}</a>`).join('')}</div>
+      <div class="legend-row">${Object.entries(CIRCLES).map(([k, c]) => `<a class="${k}" href="#/explore/${k}"><b>${esc(circleShortLabel(k))} (${counts[k]})</b>${esc(c.where)}</a>`).join('')}</div>
       <p class="small muted" style="margin-top:8px;text-align:center">${esc(t('mapTapHint'))}</p>
     </div>`;
   }
@@ -1206,7 +1250,7 @@
       ${chart('line', months.map(m => m.toLocaleDateString('en-IN', { month: 'short' })), totals, t('receivedChartTitle'))}
     </div>`;
 
-    const featured = PROFILES.filter(p => p.circle === 'local').slice(0, 4);
+    const featured = PROFILES.filter(p => getCircleByDistance(p).tier === 'local').slice(0, 4);
     return {
       tab: 'home',
       html: `<p class="hello">${esc(t('namaste'))}, <strong>${esc(S.user.name.split(' ')[0])}</strong> · ${esc(LANGS[S.lang] || 'English')}</p>
@@ -1229,14 +1273,20 @@
   function exploreResults() {
     const order = { local: 0, nearby: 1, outside: 2 };
     const q = filter.q.trim().toLowerCase();
-    const list = PROFILES.filter(p => (filter.circle === 'all' || p.circle === filter.circle) && (filter.type === 'all' || p.type === filter.type)
-      && (!q || `${p.name} ${p.area} ${p.work} ${p.req.title}`.toLowerCase().includes(q)));
-    list.sort((a, b) => filter.sort === 'score' ? context(b).score - context(a).score
-      : filter.sort === 'low' ? a.req.amount - b.req.amount
-      : order[a.circle] - order[b.circle] || context(b).score - context(a).score);
+    const enriched = PROFILES.map(p => ({ p, dist: getCircleByDistance(p), ctx: context(p) }));
+    const list = enriched.filter(({ p, dist }) =>
+      (filter.circle === 'all' || dist.tier === filter.circle) &&
+      (filter.type === 'all' || p.type === filter.type) &&
+      (!q || `${p.name} ${p.area} ${p.work} ${p.req.title}`.toLowerCase().includes(q))
+    );
+    list.sort((a, b) => filter.sort === 'score' ? b.ctx.score - a.ctx.score
+      : filter.sort === 'low' ? a.p.req.amount - b.p.req.amount
+      : order[a.dist.tier] - order[b.dist.tier] || a.dist.km - b.dist.km);
+
     const warn = filter.circle !== 'all' ? notice(filter.circle) : '';
-    return warn + (list.length ? `<p class="small muted">${list.length}</p>` + list.map(p => `<div class="list listing">${personRow(p)}
-      <label class="compare-toggle"><input type="checkbox" data-compare="${p.id}" ${S.compare.includes(p.id) ? 'checked' : ''}>${esc(t('addCompare'))}</label></div>`).join('')
+    return warn + (list.length
+      ? `<p class="small muted">${list.length}</p>` + list.map(({ p }) => `<div class="list listing">${personRow(p)}
+        <label class="compare-toggle"><input type="checkbox" data-compare="${p.id}" ${S.compare.includes(p.id) ? 'checked' : ''}>${esc(t('addCompare'))}</label></div>`).join('')
       : empty(t('exploreTitle'), t('searchPlaceholder')));
   }
   function compareDock() {
@@ -1265,7 +1315,7 @@
   screens.p = id => {
     const p = profile(id);
     if (!p) return screens.notFound();
-    const c = context(p), funded = fundedFor(p), room = lendRoom(p), r = p.req;
+    const c = context(p), dist = getCircleByDistance(p), funded = fundedFor(p), room = lendRoom(p), r = p.req;
     const total = sum(schedule(r.amount, r.rate, r.months, new Date()).map(i => i.amount));
     const symbol = { o: ['✓', t('onTime')], l: ['!', t('late')], m: ['✕', t('missed')] };
     const mine = lentTo(p.id);
@@ -1278,9 +1328,9 @@
         <button class="btn" data-action="jump">${esc(t('seeRequest'))}</button></div>`,
       html: `<div class="stack">
         <div class="card"><div class="profile-head">${avatar(p.name, p.type, 'lg')}<div><h2>${esc(p.name)}</h2><p class="muted">${esc(p.work)}</p></div></div>
-          <div class="tags">${chip(p.circle)}<span class="chip plain">${esc(p.type === 'person' ? t('person') : t('business'))}</span><span class="chip plain">${esc(p.area)}</span><span class="chip plain">${esc(t('memberSince'))} ${p.since}</span></div>
+          <div class="tags">${chip(dist.tier)}<span class="chip plain">${esc(p.type === 'person' ? t('person') : t('business'))}</span><span class="chip plain">${esc(p.area)}</span><span class="chip plain">${esc(t('memberSince'))} ${p.since}</span></div>
           <p style="margin-top:12px">${esc(p.about)}</p></div>
-        ${notice(p.circle)}
+        ${notice(dist.tier)}
         <div class="card"><div class="score-top"><div><h3>${esc(t('contextScore'))}</h3><p class="muted small">${esc(c.label)}</p></div><p class="score-num">${c.score}<small> / 100</small></p></div>
           ${meter(c.score)}
           <details><summary>${esc(t('howScore'))}</summary>${c.factors.map(f => `<div class="factor"><div><b>${esc(f[0])}</b><span>${f[1]} / ${f[2]}</span></div>${meter(100 * f[1] / f[2])}<span class="muted">${esc(f[3])}</span></div>`).join('')}
@@ -1302,7 +1352,7 @@
           : `<p><strong>${esc(t('noPastLoans'))}</strong></p><p class="muted">${esc(t('noRecordJudge'))}</p>`}</div></section>
       <section class="section"><div class="section-head"><h2>${esc(t('checksDone'))}</h2></div><div class="card"><ul class="proofs">
         ${PROOFS.map((n, i) => `<li class="${p.proofs.includes(i) ? '' : 'no'}">${esc(n)}${p.proofs.includes(i) ? '' : ' ' + esc(t('notChecked'))}</li>`).join('')}</ul></div></section>
-      <section class="section"><div class="section-head"><h2>${esc(t('risksToKnow'))}</h2></div><div class="notice ${p.circle === 'outside' ? 'outside' : 'nearby'}"><ul class="risks">${p.risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+      <section class="section"><div class="section-head"><h2>${esc(t('risksToKnow'))}</h2></div><div class="notice ${dist.tier === 'outside' ? 'outside' : 'nearby'}"><ul class="risks">${p.risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
       ${linkedPerks.length ? `<section class="section"><div class="section-head"><h2>${esc(t('perksFrom'))} ${esc(p.name)}</h2><a href="#/perks">${esc(t('allPerks'))}</a></div><div class="card">${linkedPerks.map(pk => kv(`${esc(pk.offer)}<small>${esc(pk.why)}</small>`, `<code>${esc(pk.code)}</code>`)).join('')}</div></section>` : ''}
       <section class="section">${renderChatBox(p.id, p.name)}</section>
       <section class="section card ask" id="request">
@@ -1322,21 +1372,21 @@
   screens.compare = () => {
     const list = S.compare.map(profile).filter(Boolean);
     if (list.length < 2) return { title: t('compareTitle'), back: true, tab: 'home', html: empty(t('comparePickTitle'), t('comparePickText'), '#/explore', t('goExplore')) };
-    const data = list.map(p => ({ p, c: context(p) }));
-    const row = (label, fn) => `<tr><td>${esc(label)}</td>${data.map(d => `<td>${fn(d.p, d.c)}</td>`).join('')}</tr>`;
+    const data = list.map(p => ({ p, c: context(p), dist: getCircleByDistance(p) }));
+    const row = (label, fn) => `<tr><td>${esc(label)}</td>${data.map(d => `<td>${fn(d.p, d.c, d.dist)}</td>`).join('')}</tr>`;
     return {
       title: t('compareTitle'), back: true, tab: 'home',
       html: `<div class="stack"><p class="small muted">${esc(t('compareHint'))}</p><div class="table-scroll"><table class="compare">
         <tr><th>${esc(t('fullName'))}</th>${data.map(d => `<th><a href="#/p/${d.p.id}">${esc(d.p.name)}</a></th>`).join('')}</tr>
-        ${row(t('allCircles'), p => chip(p.circle))}
-        ${row(t('contextScore'), (p, c) => `<b>${c.score}</b> / 100<br><small>${esc(c.label)}</small>`)}
+        ${row(t('allCircles'), (_p, _c, dist) => chip(dist.tier))}
+        ${row(t('contextScore'), (_p, c) => `<b>${c.score}</b> / 100<br><small>${esc(c.label)}</small>`)}
         ${row(t('loanAmountLabel'), p => `<b>${inr(p.req.amount)}</b>`)}
         ${row(t('reason'), p => esc(p.req.title))}
         ${row(t('interest'), p => p.req.rate + t('aYear'))}
         ${row(t('duration'), p => p.req.months + ' ' + t('monthsLabel'))}
-        ${row(t('monthlyInstalment'), (p, c) => inr(c.newEmi))}
-        ${row(t('avgInflow'), (p, c) => inr(c.mean))}
-        ${row(t('paidOnTime'), (p, c) => c.onPct === null ? esc(t('noRecord')) : `${c.onPct}% (${c.total})`)}
+        ${row(t('monthlyInstalment'), (_p, c) => inr(c.newEmi))}
+        ${row(t('avgInflow'), (_p, c) => inr(c.mean))}
+        ${row(t('paidOnTime'), (_p, c) => c.onPct === null ? esc(t('noRecord')) : `${c.onPct}% (${c.total})`)}
         ${row(t('assets'), p => inr(sum(p.assets.map(a => a[1]))))}
         ${row(t('checksDone'), p => `${p.proofs.length} / ${PROOFS.length}`)}
         ${row('', p => `<button class="btn ghost small-btn" data-action="compare" data-id="${p.id}">${esc(t('remove'))}</button>`)}
@@ -1344,17 +1394,17 @@
     };
   };
 
-  function agreementForm({ title, lender, borrower, purpose, rate, months, circle, max, min }) {
+  function agreementForm({ title, lender, borrower, purpose, rate, months, circleTier, max, min }) {
     const checks = [
       LEGAL_DOCS.terms[S.lang].paras[0],
       LEGAL_DOCS.privacy[S.lang].paras[0],
       LEGAL_DOCS.terms[S.lang].paras[1]
     ];
-    if (circle === 'outside') checks.push(CIRCLES.outside.warn);
+    if (circleTier === 'outside') checks.push(CIRCLES.outside.warn);
     return {
       title, back: true, tab: 'home',
       html: `<form id="signForm" class="stack" novalidate>
-        ${notice(circle)}
+        ${notice(circleTier)}
         <div class="card"><label class="field"><span>${esc(t('loanAmountLabel'))}</span><input id="amount" type="number" inputmode="numeric" min="${min}" max="${max}" step="500" value="${Math.min(5000, max)}"></label>
           <input id="slider" type="range" min="${min}" max="${max}" step="500" value="${Math.min(5000, max)}" aria-label="${esc(t('loanAmountLabel'))}" style="width:100%;accent-color:#24327a">
           <p class="small muted">${inr(min)} – ${inr(max)} · ${inr(LIMIT.perBorrower)}</p></div>
@@ -1403,8 +1453,9 @@
     const p = profile(id);
     if (!p) return screens.notFound();
     const max = lendRoom(p);
+    const dist = getCircleByDistance(p);
     if (max < LIMIT.minLend) return { title: t('tabLoans'), back: true, tab: 'home', html: empty(t('funded'), t('scoreNote'), `#/p/${p.id}`, t('seeRequest')) };
-    const view = agreementForm({ title: t('reviewSignTitle'), lender: S.user.name, borrower: p.name, purpose: p.req.title, rate: p.req.rate, months: p.req.months, circle: p.circle, max, min: LIMIT.minLend });
+    const view = agreementForm({ title: t('reviewSignTitle'), lender: S.user.name, borrower: p.name, purpose: p.req.title, rate: p.req.rate, months: p.req.months, circleTier: dist.tier, max, min: LIMIT.minLend });
     view.onSign = (amount, signedName) => {
       const loan = makeLoan({ partyId: p.id, party: p.name, purpose: p.req.title, amount, rate: p.req.rate, months: p.req.months, signedName });
       S.loans.unshift(loan); save(); location.replace('#/signed/' + loan.id);
@@ -1504,13 +1555,14 @@
         <label class="field" style="margin-top:10px"><span>${esc(t('language'))}</span>
           <select id="accountLangSelect">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select>
         </label>
-        <div class="btn-row" style="margin-top:8px">
+        <p class="small muted" style="margin-bottom:8px">${esc(t('circleRuleNote'))}</p>
+        <div class="btn-row">
           <button class="btn ghost small-btn" type="button" data-legal="privacy">${esc(t('privacyLink'))}</button>
           <button class="btn ghost small-btn" type="button" data-legal="terms">${esc(t('termsLink'))}</button>
         </div>
       </div>
       <div class="card">${kv(esc(t('mobile')), '+91 ' + esc(S.user.mobile))}${kv('GPS', esc(S.gps.coordsText))}${kv(esc(t('loansGiven')), S.loans.length)}${kv(esc(t('acceptedTerms')), esc(t('privacyAndLegal')))}</div>
-      <div class="card"><h3>${esc(t('safetyRulesTitle'))}</h3><ul class="risks" style="margin-top:6px"><li>${inr(LIMIT.perBorrower)}</li><li>${LIMIT.months} ${esc(t('monthsLabel'))}</li><li>${esc(LEGAL_DOCS.terms[S.lang].paras[0])}</li></ul></div>
+      <div class="card"><h3>${esc(t('safetyRulesTitle'))}</h3><ul class="risks" style="margin-top:6px"><li>${esc(t('circleRuleNote'))}</li><li>${inr(LIMIT.perBorrower)}</li><li>${LEGAL_DOCS.terms[S.lang].paras[0]}</li></ul></div>
       <button class="btn ghost" data-action="logout">${esc(t('logout'))}</button>
       <button class="btn ghost" data-action="reset">${esc(t('resetDemo'))}</button></div>`,
     after() {
