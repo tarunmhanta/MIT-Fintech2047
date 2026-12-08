@@ -653,7 +653,7 @@
 
   const PROFILES = [
     {
-      id: 'sunita', name: 'Sunita Jadhav', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
+      id: 'sunita', name: 'Aditya Shalgar', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
       about: 'Stitches school uniforms and blouses from home with one helper. Orders rise sharply before the school year.',
       inflow: [24, 26, 23, 31, 38, 42, 27, 28, 29, 33, 35, 34], spend: 19000, emi: 0,
       growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 305000], [2025, 362000]],
@@ -762,9 +762,9 @@
       code: 'SAATHCHUTNEY'
     },
     {
-      id: 'kirana', borrowerId: 'sunita', shop: 'Sunita Jadhav Stitching & Studio', area: 'Jule Solapur',
+      id: 'kirana', borrowerId: 'sunita', shop: 'Aditya Shalgar Stitching & Studio', area: 'Jule Solapur',
       offer: '10% off uniform hemming & alteration',
-      why: 'Offered by Sunita Jadhav for neighbours in her local circle.',
+      why: 'Offered by Aditya Shalgar for neighbours in her local circle.',
       code: 'SAATHSTITCH10'
     },
     {
@@ -925,7 +925,7 @@
       return loan;
     };
     return [
-      seed({ partyId: 'sunita', party: 'Sunita Jadhav', purpose: 'Two second-hand uniform stitching machines', amount: 30000, rate: 13, months: 12, start: addDays(addMonths(now, -6), 8) }, 5),
+      seed({ partyId: 'sunita', party: 'Aditya Shalgar', purpose: 'Two second-hand uniform stitching machines', amount: 30000, rate: 13, months: 12, start: addDays(addMonths(now, -6), 8) }, 5),
       seed({ partyId: 'pawar', party: 'Pawar Shengdana Chutney Unit', purpose: 'Electric groundnut roaster', amount: 20000, rate: 14, months: 18, start: addDays(addMonths(now, -9), 18) }, 8)
     ];
   }
