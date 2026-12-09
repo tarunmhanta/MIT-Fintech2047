@@ -146,7 +146,7 @@
       gpsFetching: 'Detecting GPS location...',
       gpsFallback: 'GPS fallback active · Borrowers mapped around Solapur',
       mapTapHint: 'Tap an Borrower pin to open their profile. Circle = person, square = business.',
-      circleRuleNote: 'Local: 0–10 km · Nearby: 11–30 km · Outside: >30 km',
+      circleRuleNote: 'Local: 0–10 km · Nearby: 11–90 km · Outside: >90 km',
       localAsking: 'Asking in your local circle',
       seeAll: 'See all',
       tabHome: 'Home',
