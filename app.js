@@ -20,7 +20,7 @@
       en: {
         title: 'Privacy Policy',
         paras: [
-          'ApnaSaath collects your name, contact details, PAN, bank account details, and approximate GPS coordinates to group nearby askers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles in this prototype.',
+          'ApnaSaath collects your name, contact details, PAN, bank account details, and approximate GPS coordinates to group nearby Borrowers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles in this prototype.',
           'Your exact street address is not published on borrower cards, and no real financial or identity documents are processed.'
         ],
         bullets: [
@@ -99,7 +99,7 @@
       signInTab: 'Sign In',
       registerTab: 'Register',
       fullName: 'Full name',
-      namePlaceholder: 'e.g. Asha Patil',
+      namePlaceholder: 'Enter name',
       mobileOrEmail: 'Mobile number or Email',
       mobileOrEmailPlaceholder: '10-digit mobile or email@example.com',
       mobile: 'Mobile number',
@@ -142,10 +142,10 @@
       quickCompare: 'Compare',
       quickLoans: 'Loans',
       mapSection: 'Live GPS Map & Saath Circles',
-      gpsActive: 'GPS location active · Askers mapped around you',
+      gpsActive: 'GPS location active · Borrowers mapped around you',
       gpsFetching: 'Detecting GPS location...',
-      gpsFallback: 'GPS fallback active · Askers mapped around Solapur',
-      mapTapHint: 'Tap an asker pin to open their profile. Circle = person, square = business.',
+      gpsFallback: 'GPS fallback active · Borrowers mapped around Solapur',
+      mapTapHint: 'Tap an Borrower pin to open their profile. Circle = person, square = business.',
       circleRuleNote: 'Local: 0–10 km · Nearby: 11–30 km · Outside: >30 km',
       localAsking: 'Asking in your local circle',
       seeAll: 'See all',
@@ -858,7 +858,7 @@
 
   /* ================= 3. Saved state & Distance Circle Logic ================= */
 
-  const KEY = 'apnasaath-lend-v6';
+  const KEY = 'apnasaath-lend-v7';
   const blank = () => ({
     user: null,
     loggedIn: false,
@@ -1276,9 +1276,9 @@
               <label class="field"><span>${esc(t('ifscCode'))}</span><input name="ifsc" maxlength="11" style="text-transform:uppercase" placeholder="${esc(t('ifscPlaceholder'))}" value="${esc(u.ifsc || '')}"></label>
             </div>
           ` : `
-            <label class="field"><span>${esc(t('mobileOrEmail'))}</span><input name="identifier" autocomplete="username" maxlength="80" placeholder="${esc(t('mobileOrEmailPlaceholder'))}" value="${esc(u.mobile || u.email || '')}"></label>
+            <label class="field"><span>${esc(t('fullName'))}</span><input name="name" autocomplete="name" maxlength="60" placeholder="${esc(t('namePlaceholder'))}" value=""></label>
+            <label class="field"><span>${esc(t('mobileOrEmail'))}</span><input name="identifier" autocomplete="username" maxlength="80" placeholder="${esc(t('mobileOrEmailPlaceholder'))}" value=""></label>
             <label class="field"><span>${esc(t('password'))}</span><input name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="${esc(t('passwordPlaceholder'))}"></label>
-            <label class="field"><span>${esc(t('language'))}</span><select id="authLang" name="lang">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
 
             <div class="totp-bar">
               <span class="notice info" style="padding:8px 10px;font-size:.84rem">${esc(t('totpCode'))}: <b>482910</b></span>
@@ -1756,6 +1756,9 @@
     $$('[data-auth-mode]', f).forEach(btn => {
       btn.addEventListener('click', () => {
         S.authMode = btn.dataset.authMode;
+        if (S.authMode === 'signin') {
+          S.lang = 'en';
+        }
         save();
         render();
       });
@@ -1829,12 +1832,18 @@
           ifsc
         });
       } else {
+        S.lang = 'en';
+        const name = f.elements.name.value.trim().replace(/\s+/g, ' ');
         const identifier = f.elements.identifier.value.trim();
         const password = f.elements.password.value;
         const totp = f.elements.totp.value.trim();
 
         const isMobile = /^[6-9]\d{9}$/.test(identifier);
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+        if (name.length < 2) {
+          error.textContent = `${esc(t('fullName'))} (2+)`;
+          return;
+        }
         if (!isMobile && !isEmail) {
           error.textContent = `${esc(t('mobileOrEmail'))}`;
           return;
@@ -1852,11 +1861,10 @@
           return;
         }
 
-        const existingName = (S.user && S.user.name) ? S.user.name : 'Asha Patil';
         completeAuth({
-          name: existingName,
-          mobile: isMobile ? identifier : (S.user && S.user.mobile) || '9000000000',
-          email: isEmail ? identifier : (S.user && S.user.email) || ''
+          name,
+          mobile: isMobile ? identifier : '',
+          email: isEmail ? identifier : ''
         });
       }
     });
@@ -1871,7 +1879,10 @@
   }
 
   const actions = {
-    demo: () => completeAuth({ name: 'Asha Patil', mobile: '9000000000', email: 'asha.patil@example.com' }),
+    demo: () => {
+      S.lang = 'en';
+      completeAuth({ name: 'Asha Patil', mobile: '9000000000', email: 'asha.patil@example.com' });
+    },
     back: () => { if (depth > 0) history.back(); else location.hash = '#/home'; },
     jump: () => $('#request').scrollIntoView({ behavior: 'smooth', block: 'start' }),
     toggleLoanChat: el => {
