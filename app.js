@@ -1610,22 +1610,28 @@
     };
   };
 
-  screens.perks = () => ({
-    title: t('tabPerks'), tab: 'perks',
-    html: `<div class="stack">
-      <div class="notice perk"><strong>${esc(t('perkBannerTitle'))}</strong>${esc(t('perkBannerText'))}</div>
-      ${PERKS.map(p => {
-        const borrower = profile(p.borrowerId);
-        return `<article class="card perk-card">
-          <a class="perk-from" href="#/p/${esc(p.borrowerId)}">${esc(t('fromBorrower'))}: ${esc(borrower ? borrower.name : p.shop)} · ${esc(p.area)}</a>
-          <h3>${esc(p.offer)}</h3>
-          <p class="perk-why">${esc(p.why)}</p>
-          ${S.perks.includes(p.id)
-            ? `<p class="code">${esc(p.code)}</p><p class="small muted" style="text-align:center;margin-top:6px">${esc(t('codeHint'))}</p>`
-            : `<button class="btn ghost small-btn" data-action="perk" data-id="${esc(p.id)}">${esc(t('showCode'))}</button>`}
-        </article>`;
-      }).join('')}</div>`
-  });
+screens.perks = () => {
+    const unlockedPerks = PERKS.filter(p => lentTo(p.borrowerId) > 0);
+
+    return {
+      title: t('tabPerks'), tab: 'perks',
+      html: `<div class="stack">
+        <div class="notice perk"><strong>${esc(t('perkBannerTitle'))}</strong>${esc(t('perkBannerText'))}</div>
+        ${unlockedPerks.length ? unlockedPerks.map(p => {
+          const borrower = profile(p.borrowerId);
+          const givenAmt = lentTo(p.borrowerId);
+          return `<article class="card perk-card">
+            <a class="perk-from" href="#/p/${esc(p.borrowerId)}">${esc(t('fromBorrower'))}: ${esc(borrower ? borrower.name : p.shop)} · ${esc(p.area)} · ${inr(givenAmt)}</a>
+            <h3>${esc(p.offer)}</h3>
+            <p class="perk-why">${esc(p.why)}</p>
+            ${S.perks.includes(p.id)
+              ? `<p class="code">${esc(p.code)}</p><p class="small muted" style="text-align:center;margin-top:6px">${esc(t('codeHint'))}</p>`
+              : `<button class="btn ghost small-btn" data-action="perk" data-id="${esc(p.id)}">${esc(t('showCode'))}</button>`}
+          </article>`;
+        }).join('') : empty(t('noPerksYetTitle'), t('noPerksYetText'), '#/explore', t('goExplore'))}
+      </div>`
+    };
+  };
 
   screens.account = () => {
     const u = S.user || {};
