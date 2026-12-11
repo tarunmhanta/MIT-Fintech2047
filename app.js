@@ -1,4 +1,4 @@
-/* ApnaSaath lending prototype. Plain JavaScript, no libraries.
+/* ApnaSaath lending & borrowing prototype. Plain JavaScript, no libraries.
    All people, businesses and shops below are fictional sample data.
    Data is saved only in this browser. No real money moves. */
 (function () {
@@ -7,7 +7,7 @@
   /* ================= 1. Rules, languages and sample data ================= */
 
   const LIMIT = { perBorrower: 50000, borrowerTotal: 1000000, months: 36, minLend: 1000 };
-  const DIST_BANDS = { localMaxKm: 10, nearbyMaxKm: 30 };
+  const DIST_BANDS = { localMaxKm: 10, nearbyMaxKm: 90 };
 
   const LANGS = {
     en: 'English',
@@ -20,75 +20,75 @@
       en: {
         title: 'Privacy Policy',
         paras: [
-          'ApnaSaath collects your name, contact details, PAN, bank account details, and approximate GPS coordinates to group nearby Borrowers into Local (0–10 km), Nearby (11–30 km), and Outside (>30 km) circles in this prototype.',
+          'ApnaSaath collects your name, contact details, PAN, bank account details, and approximate GPS coordinates to group nearby askers into Local (0–10 km), Nearby (11–90 km), and Outside (>90 km) circles in this prototype.',
           'Your exact street address is not published on borrower cards, and no real financial or identity documents are processed.'
         ],
         bullets: [
           'Data stays in your browser local storage unless reset.',
-          'Circle radius rules: Local = up to 10 km, Nearby = 11–30 km, Outside = above 30 km from your GPS position.',
+          'Circle radius rules: Local = up to 10 km, Nearby = 11–90 km, Outside = above 90 km from your GPS position.',
           'You can change your language anytime inside My account.'
         ]
       },
       hi: {
         title: 'गोपनीयता नीति (Privacy Policy)',
         paras: [
-          'ApnaSaath इस प्रोटोटाइप में आपका नाम, संपर्क विवरण, PAN, बैंक विवरण और GPS स्थान लोकल (0–10 किमी), नज़दीकी (11–30 किमी) और बाहरी (>30 किमी) सर्कल दिखाने के लिए उपयोग करता है।',
+          'ApnaSaath इस प्रोटोटाइप में आपका नाम, संपर्क विवरण, PAN, बैंक विवरण और GPS स्थान लोकल (0–10 किमी), नज़दीकी (11–90 किमी) और बाहरी (>90 किमी) सर्कल दिखाने के लिए उपयोग करता है।',
           'सार्वजनिक कार्ड पर पूरा पता नहीं दिखाया जाता और कोई वास्तविक बैंक या पहचान दस्तावेज़ नहीं लिया जाता।'
         ],
         bullets: [
           'डेटा रीसेट होने तक आपके ब्राउज़र में सहेजा जाता है।',
-          'सर्कल दूरी नियम: लोकल = 0–10 किमी, नज़दीकी = 11–30 किमी, बाहरी = 30 किमी से अधिक।',
+          'सर्कल दूरी नियम: लोकल = 0–10 किमी, नज़दीकी = 11–90 किमी, बाहरी = 90 किमी से अधिक।',
           'आप माय अकाउंट से कभी भी भाषा बदल सकते हैं।'
         ]
       },
       mr: {
         title: 'गोपनीयता धोरण (Privacy Policy)',
         paras: [
-          'या प्रोटोटाइपमध्ये तुमचे नाव, संपर्क तपशील, PAN, बँक तपशील आणि GPS स्थान लोकल (0–10 किमी), जवळचे (11–30 किमी) आणि बाहेरील (>30 किमी) सर्कल दाखवण्यासाठी वापरले जाते.',
+          'या प्रोटोटाइपमध्ये तुमचे नाव, संपर्क तपशील, PAN, बँक तपशील आणि GPS स्थान लोकल (0–10 किमी), जवळचे (11–90 किमी) आणि बाहेरील (>90 किमी) सर्कल दाखवण्यासाठी वापरले जाते.',
           'सार्वजनिक कार्डवर संपूर्ण पत्ता दाखवला जात नाही आणि कोणतीही खरी बँक किंवा ओळख कागदपत्रे घेतली जात नाहीत.'
         ],
         bullets: [
           'डेटा रीसेट होईपर्यंत तुमच्या ब्राउझरमध्ये राहतो.',
-          'सर्कल अंतर नियम: लोकल = 0–10 किमी, जवळचे = 11–30 किमी, बाहेरील = 30 किमीपेक्षा जास्त.',
+          'सर्कल अंतर नियम: लोकल = 0–10 किमी, जवळचे = 11–90 किमी, बाहेरील = 90 किमीपेक्षा जास्त.',
           'माय अकाउंटमधून तुम्ही कधीही भाषा बदलू शकता.'
         ]
       }
     },
-    terms: {
+terms: {
       en: {
-        title: 'Terms of Use & Risk Disclosure',
+        title: 'Terms & Conditions and Risk Disclosure',
         paras: [
-          'By using ApnaSaath, you acknowledge that peer and community lending involves credit risk: borrowers may pay late or default, and returns are not guaranteed.',
-          'Local shop perks are independent promotional offers and never count as loan principal or interest repayment.'
+          'Nature of Platform & Intermediary Role: ApnaSaath ("the Platform") operates strictly as a Peer-to-Peer (P2P) lending facilitator connecting individual lenders with individual borrowers. The Platform is not a bank, does not accept public deposits, and does not lend from its own balance sheet.',
+          'Under RBI peer-to-peer lending guidelines, you acknowledge that peer and community lending involves credit risk: borrowers may pay late or default, and returns are not guaranteed.'
         ],
         bullets: [
-          'Circle definitions: Local = up to 10 km, Nearby = 11–30 km, Outside = above 30 km from your GPS location.',
-          'Maximum lending limit per borrower is ₹50,000 in this prototype.',
-          'Typing your full name on an agreement records a demo consent entry in this prototype.'
+          '1) Credit & Default Risk: The User hereby acknowledges that social and peer-to-peer lending is entirely unsecured. Borrowers may delay payments, make partial payments, or completely default on their obligations. One hundred percent (100%) of the credit and default risk is borne solely by the lender, and neither principal nor interest returns are guaranteed.',
+          '2) No Credit Enhancement or Assured Returns: ApnaSaath does not offer any credit guarantee, default-loss cover, fund pooling, or assured-return scheme. Lending on the Platform does not constitute a bank deposit or a capital-protected investment.',
+          '3) RBI Statutory Disclaimer: The Reserve Bank of India (RBI) does not accept any responsibility or guarantee for the present financial soundness of the Platform, the correctness of any statements or representations made herein, or the repayment of loans facilitated through the Platform.'
         ]
       },
       hi: {
-        title: 'उपयोग की शर्तें और जोखिम प्रकटीकरण',
+        title: 'नियम एवं शर्तें तथा जोखिम प्रकटीकरण',
         paras: [
-          'ApnaSaath का उपयोग करके आप मानते हैं कि कम्युनिटी लेंडिंग में जोखिम होता है: भुगतान देर से या रुक सकता है, और रिटर्न की गारंटी नहीं है।',
-          'दुकानों के पर्क्स अलग प्रमोशनल ऑफ़र हैं और लोन के मूलधन या ब्याज की वापसी के रूप में नहीं गिने जाते।'
+          '1) प्लेटफ़ॉर्म की प्रकृति और मध्यस्थ भूमिका: ApnaSaath ("प्लेटफ़ॉर्म") पूरी तरह से एक पीयर-टू-पीयर (P2P) लेंडिंग सुविधाकर्ता के रूप में कार्य करता है जो व्यक्तिगत उधारदाताओं को व्यक्तिगत उधारकर्ताओं से जोड़ता है। यह प्लेटफ़ॉर्म बैंक नहीं है, सार्वजनिक जमा स्वीकार नहीं करता है, और अपनी बैलेंस शीट से उधार नहीं देता है।',
+          '2) RBI पीयर-टू-पीयर लेंडिंग दिशानिर्देशों के तहत, आप स्वीकार करते हैं कि पीयर और कम्युनिटी लेंडिंग में क्रेडिट जोखिम शामिल है: उधारकर्ता देर से भुगतान कर सकते हैं या चूक कर सकते हैं, और रिटर्न की गारंटी नहीं है।'
         ],
         bullets: [
-          'सर्कल नियम: आपके GPS स्थान से 0–10 किमी लोकल, 11–30 किमी नज़दीकी, और 30 किमी से ऊपर बाहरी।',
-          'इस प्रोटोटाइप में प्रति उधारकर्ता अधिकतम सीमा ₹50,000 है।',
-          'अनुबंध पर अपना पूरा नाम लिखना इस डेमो की सहमति दर्ज करता है।'
+          '1) क्रेडिट और डिफ़ॉल्ट जोखिम: उपयोगकर्ता यह स्वीकार करता है कि सोशल और पीयर-टू-पीयर लेंडिंग पूरी तरह असुरक्षित (अनसिक्योर्ड) है। उधारकर्ता भुगतान में देरी कर सकते हैं, आंशिक भुगतान कर सकते हैं, या अपने दायित्वों में पूरी तरह चूक कर सकते हैं। क्रेडिट और डिफ़ॉल्ट जोखिम का सौ प्रतिशत (100%) भार पूरी तरह उधारदाता द्वारा वहन किया जाता है, और न तो मूलधन और न ही ब्याज रिटर्न की गारंटी है।',
+          '2) कोई क्रेडिट एन्हांसमेंट या सुनिश्चित रिटर्न नहीं: ApnaSaath कोई क्रेडिट गारंटी, डिफ़ॉल्ट-लॉस कवर, फ़ंड पूलिंग, या सुनिश्चित-रिटर्न योजना प्रदान नहीं करता है। प्लेटफ़ॉर्म पर उधार देना बैंक जमा या पूंजी-सुरक्षित निवेश नहीं है।',
+          '3) RBI वैधानिक अस्वीकरण: भारतीय रिज़र्व बैंक (RBI) प्लेटफ़ॉर्म की वर्तमान वित्तीय सुदृढ़ता, इसमें किए गए किसी भी कथन या प्रतिनिधित्व की सत्यता, या प्लेटफ़ॉर्म के माध्यम से सुगम बनाए गए ऋणों की वापसी के लिए कोई जिम्मेदारी या गारंटी स्वीकार नहीं करता है।'
         ]
       },
       mr: {
-        title: 'वापराच्या अटी आणि जोखीम खुलासा',
+        title: 'अटी व शर्ती आणि जोखीम प्रकटीकरण',
         paras: [
-          'ApnaSaath वापरताना तुम्ही मान्य करता की कम्युनिटी लेंडिंगमध्ये जोखीम असतो: परतफेड उशिरा किंवा थकबाकी होऊ शकते आणि परतावा हमी दिलेला नाही.',
-          'दुकानाचे पर्क्स स्वतंत्र ऑफर्स आहेत आणि ते कर्जाच्या मुद्दलाची किंवा व्याजाची परतफेड मानले जात नाहीत.'
+          '1) प्लॅटफॉर्मचे स्वरूप आणि मध्यस्थ भूमिका: ApnaSaath ("प्लॅटफॉर्म") हे वैयक्तिक कर्जदात्यांना वैयक्तिक कर्जदारांशी जोडणारे पीअर-टू-पीअर (P2P) कर्ज सुविधा केंद्र म्हणून कार्य करते. हा प्लॅटफॉर्म बँक नाही, सार्वजनिक ठेवी स्वीकारत नाही आणि स्वतःच्या ताळेबंदातून (बॅलन्स शीटमधून) कर्ज देत नाही.',
+          '2) RBI पीअर-टू-पीअर लेंडिंग मार्गदर्शक तत्त्वांनुसार, तुम्ही मान्य करता की पीअर आणि कम्युनिटी लेंडिंगमध्ये क्रेडिट जोखीम असतो: कर्जदार उशिरा परतफेड करू शकतात किंवा थकबाकी होऊ शकते, आणि परताव्याची हमी नाही.'
         ],
         bullets: [
-          'सर्कल नियम: तुमच्या GPS स्थानापासून 0–10 किमी लोकल, 11–30 किमी जवळचे, आणि 30 किमीपेक्षा जास्त बाहेरील.',
-          'या प्रोटोटाइपमध्ये प्रति कर्जदार कमाल मर्यादा ₹50,000 आहे.',
-          'करारावर पूर्ण नाव लिहिणे ही या डेमोमधील संमती नोंदवते.'
+          '1) क्रेडिट आणि डिफॉल्ट जोखीम: वापरकर्ता याद्वारे मान्य करतो की सोशल आणि पीअर-टू-पीअर लेंडिंग पूर्णपणे असुरक्षित (अनसिक्युअर्ड) आहे. कर्जदार परतफेडीस उशीर करू शकतात, अंशतः परतफेड करू शकतात किंवा त्यांच्या दायित्वांमध्ये पूर्णपणे कसूर (डिफॉल्ट) करू शकतात. क्रेडिट आणि डिफॉल्ट जोखमीचा शंभर टक्के (100%) भार केवळ कर्जदात्यावर राहील, आणि मुद्दल किंवा व्याज परताव्याची कोणतीही हमी नाही.',
+          '2) कोणतेही क्रेडिट एन्हान्समेंट किंवा हमी परतावा नाही: ApnaSaath कोणतीही क्रेडिट हमी, डिफॉल्ट-लॉस कव्हर, निधी संकलन (फंड पूलिंग) किंवा हमी-परतावा योजना देत नाही. प्लॅटफॉर्मवर कर्ज देणे ही बँक ठेव किंवा भांडवल-संरक्षित गुंतवणूक नाही.',
+          '3) RBI वैधानिक अस्वीकरण: भारतीय रिझर्व्ह बँक (RBI) प्लॅटफॉर्मच्या सध्याच्या आर्थिक सक्षमता स्थितीबद्दल, यामध्ये केलेल्या कोणत्याही विधानांच्या किंवा सादरीकरणाच्या अचूकतेबद्दल, किंवा प्लॅटफॉर्मद्वारे सुलभ केलेल्या कर्जांच्या परतफेडीबद्दल कोणतीही जबाबदारी किंवा हमी स्वीकारत नाही.'
         ]
       }
     }
@@ -98,6 +98,9 @@
     en: {
       signInTab: 'Sign In',
       registerTab: 'Register',
+      roleLabel: 'Continue as',
+      roleLender: 'Lender',
+      roleBorrower: 'Borrower',
       fullName: 'Full name',
       namePlaceholder: 'Enter name',
       mobileOrEmail: 'Mobile number or Email',
@@ -145,8 +148,8 @@
       gpsActive: 'GPS location active · Borrowers mapped around you',
       gpsFetching: 'Detecting GPS location...',
       gpsFallback: 'GPS fallback active · Borrowers mapped around Solapur',
-      mapTapHint: 'Tap an Borrower pin to open their profile. Circle = person, square = business.',
-      circleRuleNote: 'Local: 0–10 km · Nearby: 11–30 km · Outside: >30 km',
+      mapTapHint: 'Tap a Borrower pin to open their profile. Circle = person, square = business.',
+      circleRuleNote: 'Local: 0–10 km · Nearby: 11–90 km · Outside: >90 km',
       localAsking: 'Asking in your local circle',
       seeAll: 'See all',
       tabHome: 'Home',
@@ -255,23 +258,53 @@
       agreementBtn: 'Agreement',
       paymentDemoNote: 'Payment buttons and days remaining help you plan collection follow-ups in this demo.',
       perkBannerTitle: 'Shop perks are separate from loans',
-      perkBannerText: 'Each perk below comes from a listed borrower or community shop. Perks never reduce loan principal or interest.',
+      perkBannerText: 'Unlocked perks appear here only for borrowers you have lent money to.',
+      noPerksYetTitle: 'No unlocked perks yet',
+      noPerksYetText: 'Perks appear here only for borrowers you have lent money to. Lend to a borrower first to unlock their perk.',
       fromBorrower: 'From',
       showCode: 'Show code',
       codeHint: 'Show this sample code at the merchant counter',
       settingsTitle: 'Settings & Preferences',
       accountTitle: 'My account',
       lenderAccount: 'Lender account',
+      borrowerAccount: 'Borrower account',
       loansGiven: 'Loans you gave',
       acceptedTerms: 'Accepted terms',
       privacyAndLegal: 'Privacy Policy & Terms of Use',
       safetyRulesTitle: 'Safety rules used in this demo',
       logout: 'Log out',
-      resetDemo: 'Reset demo data'
+      resetDemo: 'Reset demo data',
+
+      // Borrower portal strings
+      borrowerDashTitle: 'Borrower Dashboard',
+      borrowerSummaryTitle: 'Total funding requested',
+      borrowerFundedLabel: 'Funded so far',
+      borrowerOpenRequests: 'Active requests',
+      borrowerNewTitle: 'Create a Funding Request',
+      borrowerBusinessLabel: 'Your name or business title',
+      borrowerWorkLabel: 'Work / Business category',
+      borrowerAreaLabel: 'Neighbourhood / Area',
+      borrowerAmountLabel: 'Amount needed (₹)',
+      borrowerTitleLabel: 'Short request title',
+      borrowerReasonLabel: 'Detailed reason & repayment plan',
+      borrowerUseItemLabel: 'Primary use item (e.g. Machinery / Stock)',
+      borrowerRateLabel: 'Interest rate (% per year)',
+      borrowerTenureLabel: 'Tenure (months)',
+      borrowerInflowLabel: 'Monthly inflow (₹)',
+      borrowerSpendLabel: 'Monthly expenses (₹)',
+      borrowerAssetsLabel: 'Asset description & value (₹)',
+      borrowerPerkOfferLabel: 'Optional community shop perk offer',
+      borrowerPerkCodeLabel: 'Perk promo code (optional)',
+      borrowerPublishBtn: 'Publish Funding Request',
+      borrowerMyListTitle: 'Your Published Requests',
+      borrowerPublishedToast: 'Funding request published'
     },
     hi: {
       signInTab: 'साइन इन',
       registerTab: 'रजिस्टर करें',
+      roleLabel: 'भूमिका चुनें',
+      roleLender: 'लेंडर (निवेशक)',
+      roleBorrower: 'उधारकर्ता (Borrower)',
       fullName: 'पूरा नाम',
       namePlaceholder: 'उदा. आशा पाटिल',
       mobileOrEmail: 'मोबाइल नंबर या ईमेल',
@@ -320,7 +353,7 @@
       gpsFetching: 'GPS स्थान लिया जा रहा है...',
       gpsFallback: 'GPS फ़ॉलबैक सक्रिय · सोलापुर के आसपास अनुरोधकर्ता मैप पर',
       mapTapHint: 'प्रोफ़ाइल खोलने के लिए पिन पर टैप करें। गोल = व्यक्ति, चौकोर = व्यवसाय।',
-      circleRuleNote: 'लोकल: 0–10 किमी · नज़दीकी: 11–30 किमी · बाहरी: >30 किमी',
+      circleRuleNote: 'लोकल: 0–10 किमी · नज़दीकी: 11–90 किमी · बाहरी: >90 किमी',
       localAsking: 'आपके लोकल सर्कल में अनुरोध',
       seeAll: 'सभी देखें',
       tabHome: 'होम',
@@ -429,23 +462,52 @@
       agreementBtn: 'अनुबंध',
       paymentDemoNote: 'बचे हुए दिन और स्थिति आपको किस्त संग्रह फॉलो-अप की योजना बनाने में मदद करते हैं।',
       perkBannerTitle: 'शॉप पर्क्स लोन से अलग हैं',
-      perkBannerText: 'यहाँ हर ऑफर संबंधित अनुरोधकर्ता या समुदाय दुकान से जुड़ा है। पर्क्स लोन की किस्त या ब्याज कम नहीं करते।',
+      perkBannerText: 'पर्क्स केवल उन्हीं उधारकर्ताओं के लिए दिखते हैं जिन्हें आपने राशि दी है।',
+      noPerksYetTitle: 'अभी कोई पर्क्स अनलॉक नहीं है',
+      noPerksYetText: 'पर्क्स केवल उन्हीं उधारकर्ताओं के लिए दिखते हैं जिन्हें आपने राशि दी है। पहले किसी उधारकर्ता को सहायता दें।',
       fromBorrower: 'प्रदाता',
       showCode: 'कोड दिखाएँ',
       codeHint: 'दुकान पर यह सैंपल कोड दिखाएँ',
       settingsTitle: 'सेटिंग्स और प्राथमिकताएँ',
       accountTitle: 'मेरा खाता',
       lenderAccount: 'लेंडर खाता',
+      borrowerAccount: 'उधारकर्ता खाता',
       loansGiven: 'दिए गए लोन',
       acceptedTerms: 'स्वीकृत शर्तें',
       privacyAndLegal: 'गोपनीयता नीति व उपयोग की शर्तें',
       safetyRulesTitle: 'इस डेमो के सुरक्षा नियम',
       logout: 'लॉग आउट',
-      resetDemo: 'डेमो डेटा रीसेट करें'
+      resetDemo: 'डेमो डेटा रीसेट करें',
+
+      borrowerDashTitle: 'उधारकर्ता डैशबोर्ड',
+      borrowerSummaryTitle: 'कुल माँगी गई राशि',
+      borrowerFundedLabel: 'अब तक जुटाई गई',
+      borrowerOpenRequests: 'सक्रिय अनुरोध',
+      borrowerNewTitle: 'नया फंडिंग अनुरोध बनाएँ',
+      borrowerBusinessLabel: 'आपका नाम या व्यवसाय का नाम',
+      borrowerWorkLabel: 'कार्य / व्यवसाय श्रेणी',
+      borrowerAreaLabel: 'क्षेत्र / मोहल्ला',
+      borrowerAmountLabel: 'आवश्यक राशि (₹)',
+      borrowerTitleLabel: 'संक्षिप्त शीर्षक',
+      borrowerReasonLabel: 'विस्तृत कारण और वापसी योजना',
+      borrowerUseItemLabel: 'मुख्य उपयोग वस्तु (जैसे मशीन / स्टॉक)',
+      borrowerRateLabel: 'ब्याज दर (% वार्षिक)',
+      borrowerTenureLabel: 'अवधि (महीने)',
+      borrowerInflowLabel: 'मासिक आय (₹)',
+      borrowerSpendLabel: 'मासिक खर्च (₹)',
+      borrowerAssetsLabel: 'संपत्ति विवरण और मूल्य (₹)',
+      borrowerPerkOfferLabel: 'वैकल्पिक शॉप पर्क ऑफ़र',
+      borrowerPerkCodeLabel: 'पर्क प्रोमो कोड (वैकल्पिक)',
+      borrowerPublishBtn: 'फंडिंग अनुरोध प्रकाशित करें',
+      borrowerMyListTitle: 'आपके प्रकाशित अनुरोध',
+      borrowerPublishedToast: 'फंडिंग अनुरोध प्रकाशित हो गया'
     },
     mr: {
       signInTab: 'साइन इन',
       registerTab: 'नोंदणी करा',
+      roleLabel: 'भूमिका निवडा',
+      roleLender: 'लेंडर (गुंतवणूकदार)',
+      roleBorrower: 'कर्जदार (Borrower)',
       fullName: 'पूर्ण नाव',
       namePlaceholder: 'उदा. आशा पाटील',
       mobileOrEmail: 'मोबाईल क्रमांक किंवा ईमेल',
@@ -494,7 +556,7 @@
       gpsFetching: 'GPS स्थान घेत आहोत...',
       gpsFallback: 'GPS उपलब्ध नाही · सोलापूर परिसरात विनंतीदार नकाशावर',
       mapTapHint: 'प्रोफाइल उघडण्यासाठी पिनवर टॅप करा. वर्तुळ = व्यक्ती, चौकोन = व्यवसाय.',
-      circleRuleNote: 'लोकल: 0–10 किमी · जवळचे: 11–30 किमी · बाहेरील: >30 किमी',
+      circleRuleNote: 'लोकल: 0–10 किमी · जवळचे: 11–90 किमी · बाहेरील: >90 किमी',
       localAsking: 'तुमच्या लोकल सर्कलमधील विनंती',
       seeAll: 'सर्व पहा',
       tabHome: 'होम',
@@ -603,19 +665,45 @@
       agreementBtn: 'करार',
       paymentDemoNote: 'उरलेले दिवस आणि स्थिती तुम्हाला हप्ता वसुली फॉलो-अपसाठी मदत करतात.',
       perkBannerTitle: 'दुकानाचे पर्क्स कर्जापेक्षा वेगळे आहेत',
-      perkBannerText: 'येथील प्रत्येक ऑफर संबंधित विनंतीदार किंवा स्थानिक दुकानाकडून आहे. पर्क्समुळे मुद्दल किंवा व्याज कमी होत नाही.',
+      perkBannerText: 'ज्या कर्जदारांना तुम्ही रक्कम दिली आहे त्यांचेच पर्क्स येथे दिसतील.',
+      noPerksYetTitle: 'अद्याप कोणतेही पर्क्स अनलॉक नाहीत',
+      noPerksYetText: 'ज्या कर्जदारांना तुम्ही रक्कम दिली आहे त्यांचेच पर्क्स येथे दिसतील. आधी एखाद्या कर्जदाराला मदत करा.',
       fromBorrower: 'देणारे',
       showCode: 'कोड पहा',
       codeHint: 'दुकानावर हा सॅम्पल कोड दाखवा',
       settingsTitle: 'सेटिंग्ज व प्राधान्ये',
       accountTitle: 'माझे खाते',
       lenderAccount: 'लेंडर खाते',
+      borrowerAccount: 'कर्जदार खाते',
       loansGiven: 'दिलेली कर्जे',
       acceptedTerms: 'मान्य केलेल्या अटी',
       privacyAndLegal: 'गोपनीयता धोरण व वापराच्या अटी',
       safetyRulesTitle: 'या डेमोचे सुरक्षा नियम',
       logout: 'बाहेर पडा',
-      resetDemo: 'डेमो डेटा रीसेट करा'
+      resetDemo: 'डेमो डेटा रीसेट करा',
+
+      borrowerDashTitle: 'कर्जदार डॅशबोर्ड',
+      borrowerSummaryTitle: 'एकूण मागितलेली रक्कम',
+      borrowerFundedLabel: 'आत्तापर्यंत जमा झालेले',
+      borrowerOpenRequests: 'सक्रिय विनंत्या',
+      borrowerNewTitle: 'नवीन निधी विनंती तयार करा',
+      borrowerBusinessLabel: 'तुमचे नाव किंवा व्यवसायाचे नाव',
+      borrowerWorkLabel: 'काम / व्यवसाय प्रकार',
+      borrowerAreaLabel: 'परिसर / भाग',
+      borrowerAmountLabel: 'आवश्यक रक्कम (₹)',
+      borrowerTitleLabel: 'विनंतीचे संक्षिप्त शीर्षक',
+      borrowerReasonLabel: 'सविस्तर कारण आणि परतफेड योजना',
+      borrowerUseItemLabel: 'मुख्य वापर बाब (उदा. मशीन / स्टॉक)',
+      borrowerRateLabel: 'व्याजदर (% वार्षिक)',
+      borrowerTenureLabel: 'कालावधी (महिने)',
+      borrowerInflowLabel: 'मासिक उत्पन्न (₹)',
+      borrowerSpendLabel: 'मासिक खर्च (₹)',
+      borrowerAssetsLabel: 'मालमत्ता तपशील आणि मूल्य (₹)',
+      borrowerPerkOfferLabel: 'वैकल्पिक शॉप पर्क ऑफर',
+      borrowerPerkCodeLabel: 'पर्क प्रोमो कोड (वैकल्पिक)',
+      borrowerPublishBtn: 'फंडिंग विनंती प्रकाशित करा',
+      borrowerMyListTitle: 'तुमच्या प्रकाशित विनंत्या',
+      borrowerPublishedToast: 'फंडिंग विनंती प्रकाशित झाली'
     }
   };
 
@@ -651,16 +739,16 @@
 
   const PROOFS = ['Mobile number', 'Identity (KYC)', 'Address visit', 'Bank statement', 'Work or business proof'];
 
-  const PROFILES = [
+  const DEFAULT_PROFILES = [
     {
       id: 'Aditya', name: 'Aditya Shalgar', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
       about: 'Stitches school uniforms and blouses from home with one helper. Orders rise sharply before the school year.',
       inflow: [24, 26, 23, 31, 38, 42, 27, 28, 29, 33, 35, 34], spend: 19000, emi: 0,
-      growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 305000], [2025, 362000]],
+      growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 905000], [2025, 362000]],
       assets: [['2 sewing machines', 28000, 'Bill seen'], ['Savings deposit', 45000, 'Statement seen'], ['Two-wheeler', 38000, 'RC seen']],
-      loans: [['Machine purchase', 25000, 2024], ['School season cloth', 30000, 2025]], history: 'oooooooooooooooooo', proofs: [0, 1, 2, 3, 4],
+      loans: [['Machine purchase', 25000, 2024], ['School season cloth', 90000, 2025]], history: 'oooooooooooooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Income is seasonal and lowest after the uniform season.', 'The business depends on one person’s health.'],
-      req: { amount: 40000, title: 'Two second-hand uniform stitching machines', reason: 'I have confirmed uniform orders from two schools for June. Two more machines and a second helper will let me finish them on time instead of turning work away.', use: [['2 industrial machines', 32000], ['Table, motor and fitting', 5000], ['First thread stock', 3000]], rate: 13, months: 12, funded: 15000 }
+      req: { amount: 40000, title: 'Two second-hand uniform stitching machines', reason: 'I have confirmed uniform orders from two schools for June. Two more machines and a second helper will let me finish them on time instead of turning work away.', use: [['2 industrial machines', 32000], ['Table, motor and fitting', 5000], ['First thread stock', 9000]], rate: 13, months: 12, funded: 15000 }
     },
     {
       id: 'pawar', name: 'Pawar Shengdana Chutney Unit', type: 'business', area: 'Budhwar Peth', dLat: 0.045, dLng: -0.028, work: 'Food unit, 6 years', since: 2024,
@@ -669,7 +757,7 @@
       growthLabel: 'Yearly turnover', growth: [[2022, 710000], [2023, 880000], [2024, 1040000], [2025, 1265000]],
       assets: [['Grinding machine', 65000, 'Bill seen'], ['Raw material stock', 110000, 'Visit check'], ['Packing machine', 40000, 'Bill seen']],
       loans: [['Grinder purchase', 60000, 2024], ['Festival stock', 80000, 2025]], history: 'oooooooloooooooo', proofs: [0, 1, 2, 3, 4],
-      risks: ['Groundnut prices change quickly and can reduce profit.', 'Some shop buyers pay after 30 to 45 days.'],
+      risks: ['Groundnut prices change quickly and can reduce profit.', 'Some shop buyers pay after 90 to 45 days.'],
       req: { amount: 120000, title: 'Electric groundnut roaster', reason: 'Roasting by hand limits us to 60 kg a day. An electric roaster doubles output and keeps taste even, so we can supply two new wholesale buyers.', use: [['Electric roaster', 95000], ['Wiring and installation', 10000], ['Extra groundnut stock', 15000]], rate: 14, months: 18, funded: 70000 }
     },
     {
@@ -677,7 +765,7 @@
       about: 'Drives his own auto on station and school routes.',
       inflow: [22, 20, 23, 21, 18, 14, 19, 22, 24, 27, 25, 23], spend: 16500, emi: 2200,
       growthLabel: 'Yearly income', growth: [[2022, 228000], [2023, 241000], [2024, 236000], [2025, 255000]],
-      assets: [['Auto-rickshaw (2019)', 105000, 'RC seen'], ['Gold ornaments', 30000, 'Self-declared']],
+      assets: [['Auto-rickshaw (2019)', 105000, 'RC seen'], ['Gold ornaments', 90000, 'Self-declared']],
       loans: [['Insurance and permit', 18000, 2024], ['Tyres and battery', 22000, 2025]], history: 'ooolooollooo', proofs: [0, 1, 2, 3],
       risks: ['Income drops in monsoon months and when the auto is being repaired.', '3 of 12 past instalments were paid late.', 'Already paying another EMI of ₹2,200.'],
       req: { amount: 35000, title: 'CNG kit service and engine repair', reason: 'The engine needs an overhaul and the CNG cylinder test is due. Without this work the auto cannot stay on the road and I lose my daily earnings.', use: [['Engine overhaul', 22000], ['CNG cylinder test and kit', 9000], ['Permit-related fees', 4000]], rate: 16, months: 12, funded: 8000 }
@@ -685,32 +773,32 @@
     {
       id: 'rangreza', name: 'Rangreza Handloom Chadars', type: 'business', area: 'Akkalkot Road MIDC', dLat: -0.041, dLng: 0.052, work: 'Weaving unit, 14 years', since: 2023,
       about: 'Weaves cotton chadars and towels on 8 looms for traders in three states.',
-      inflow: [310, 290, 335, 360, 300, 270, 285, 330, 390, 455, 470, 410], spend: 292000, emi: 18000,
+      inflow: [310, 290, 335, 360, 900, 270, 285, 390, 390, 455, 470, 410], spend: 292000, emi: 18000,
       growthLabel: 'Yearly turnover', growth: [[2022, 3150000], [2023, 3480000], [2024, 3900000], [2025, 4240000]],
       assets: [['8 power looms', 960000, 'Visit check'], ['Finished stock', 420000, 'Visit check'], ['Delivery van', 210000, 'RC seen']],
       loans: [['Loom repair', 150000, 2023], ['Yarn stock', 250000, 2024], ['Dye house work', 200000, 2025]], history: 'oooooooooooooooolooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Yarn price and trader payment delays affect cash flow.', 'Larger request: repayment depends on wedding-season sales.'],
-      req: { amount: 300000, title: 'Yarn stock before wedding season', reason: 'Traders have asked for 2,400 extra chadar sets between January and April. Buying yarn now in bulk lowers our cost and secures these orders.', use: [['Cotton yarn', 240000], ['Dyes and chemicals', 40000], ['Packing material', 20000]], rate: 13, months: 24, funded: 165000 }
+      req: { amount: 900000, title: 'Yarn stock before wedding season', reason: 'Traders have asked for 2,400 extra chadar sets between January and April. Buying yarn now in bulk lowers our cost and secures these orders.', use: [['Cotton yarn', 240000], ['Dyes and chemicals', 40000], ['Packing material', 20000]], rate: 13, months: 24, funded: 165000 }
     },
     {
       id: 'anjali', name: 'Anjali Deshmukh', type: 'person', area: 'Navi Peth', dLat: 0.058, dLng: 0.022, work: 'Home tiffin service, 1 year', since: 2026,
       about: 'Cooks lunch tiffins for students and office staff near Navi Peth.',
       inflow: [6, 8, 9, 11, 10, 12, 14, 15, 15, 17, 18, 18], spend: 7000, emi: 0,
-      growthLabel: 'Yearly income', growth: [[2025, 62000], [2026, 153000]],
+      growthLabel: 'Yearly income', growth: [[2025, 62000], [2026, 159000]],
       assets: [['Kitchen equipment', 18000, 'Visit check'], ['Savings', 9000, 'Statement seen']],
       loans: [], history: '', proofs: [0, 1, 2, 3],
       risks: ['First-time borrower: no repayment record yet.', 'The business is new and income history is short.'],
-      req: { amount: 20000, title: 'Larger cookware and delivery boxes', reason: 'I now get more tiffin requests than my kitchen can handle. Bigger vessels and 30 steel boxes will help me serve a nearby coaching class.', use: [['Large cookware', 9000], ['30 steel tiffin boxes', 8000], ['Gas connection deposit', 3000]], rate: 14, months: 10, funded: 4000 }
+      req: { amount: 20000, title: 'Larger cookware and delivery boxes', reason: 'I now get more tiffin requests than my kitchen can handle. Bigger vessels and 90 steel boxes will help me serve a nearby coaching class.', use: [['Large cookware', 9000], ['90 steel tiffin boxes', 8000], ['Gas connection deposit', 9000]], rate: 14, months: 10, funded: 4000 }
     },
     {
       id: 'kavita', name: 'Kavita Mane', type: 'person', area: 'Mohol', dLat: 0.145, dLng: -0.095, work: 'Dairy farmer, 11 years', since: 2024,
       about: 'Keeps three buffaloes and sells milk to the village collection centre.',
-      inflow: [26, 27, 29, 24, 21, 20, 23, 28, 30, 31, 32, 30], spend: 17500, emi: 0,
+      inflow: [26, 27, 29, 24, 21, 20, 23, 28, 90, 31, 32, 90], spend: 17500, emi: 0,
       growthLabel: 'Yearly income', growth: [[2022, 232000], [2023, 268000], [2024, 291000], [2025, 322000]],
       assets: [['3 buffaloes', 240000, 'Visit check'], ['Cattle shed', 90000, 'Self-declared'], ['Milk cans and cutter', 22000, 'Bill seen']],
       loans: [['Fodder cutter', 20000, 2024], ['Buffalo purchase', 55000, 2025]], history: 'ooooooooloooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Animal illness can reduce milk income.', 'Fodder costs rise in summer.'],
-      req: { amount: 60000, title: 'One more milking buffalo', reason: 'The collection centre can take more milk. A fourth buffalo adds about 8 litres a day, which covers the instalment with money left over.', use: [['Buffalo (part payment)', 52000], ['Insurance', 3000], ['Starting fodder', 5000]], rate: 13, months: 18, funded: 25000 }
+      req: { amount: 60000, title: 'One more milking buffalo', reason: 'The collection centre can take more milk. A fourth buffalo adds about 8 litres a day, which covers the instalment with money left over.', use: [['Buffalo (part payment)', 52000], ['Insurance', 9000], ['Starting fodder', 5000]], rate: 13, months: 18, funded: 25000 }
     },
     {
       id: 'vitthal', name: 'Vitthal Steel Fabrication', type: 'business', area: 'Barshi', dLat: -0.155, dLng: -0.115, work: 'Workshop, 4 years', since: 2025,
@@ -720,13 +808,13 @@
       assets: [['Welding sets', 55000, 'Bill seen'], ['Cutting machine', 35000, 'Self-declared']],
       loans: [['Working capital', 70000, 2025]], history: 'oolomolo', proofs: [0, 1, 3, 4],
       risks: ['Income swings widely from month to month.', '1 instalment missed and 2 paid late.', 'Turnover fell in the last full year.'],
-      req: { amount: 150000, title: 'Pipe bending machine', reason: 'We currently send bending work outside and lose time and margin. Our own machine will help us take bigger gate and shed orders.', use: [['Pipe bending machine', 125000], ['Power connection upgrade', 15000], ['Transport', 10000]], rate: 17, months: 24, funded: 30000 }
+      req: { amount: 150000, title: 'Pipe bending machine', reason: 'We currently send bending work outside and lose time and margin. Our own machine will help us take bigger gate and shed orders.', use: [['Pipe bending machine', 125000], ['Power connection upgrade', 15000], ['Transport', 10000]], rate: 17, months: 24, funded: 90000 }
     },
     {
       id: 'mauli', name: 'Mauli Prasad Bhandar', type: 'business', area: 'Pandharpur', dLat: 0.125, dLng: 0.155, work: 'Sweets and prasad shop, 8 years', since: 2025,
       about: 'Sells pedha and prasad packets near the temple road. Sales peak during yatra seasons.',
       inflow: [90, 84, 96, 110, 105, 290, 240, 98, 92, 102, 215, 108], spend: 98000, emi: 0,
-      growthLabel: 'Yearly turnover', growth: [[2022, 910000], [2023, 1180000], [2024, 1330000], [2025, 1520000]],
+      growthLabel: 'Yearly turnover', growth: [[2022, 910000], [2023, 1180000], [2024, 1390000], [2025, 1520000]],
       assets: [['Shop counter and freezer', 85000, 'Visit check'], ['Stock', 60000, 'Visit check']],
       loans: [['Freezer', 45000, 2025]], history: 'oooooooooo', proofs: [0, 1, 2, 4],
       risks: ['A large share of yearly sales comes from a few festival months.', 'Bank statement not yet verified.'],
@@ -735,26 +823,26 @@
     {
       id: 'rohit', name: 'Rohit Gaikwad', type: 'person', area: 'Pune', dLat: -0.275, dLng: 0.215, work: 'Mobile repair stall, 2 years', since: 2026,
       about: 'Runs a small mobile repair stall and sells accessories.',
-      inflow: [34, 28, 30, 21, 25, 19, 27, 23, 29, 20, 24, 22], spend: 19500, emi: 3500,
-      growthLabel: 'Yearly income', growth: [[2024, 342000], [2025, 306000]],
+      inflow: [34, 28, 90, 21, 25, 19, 27, 23, 29, 20, 24, 22], spend: 19500, emi: 3500,
+      growthLabel: 'Yearly income', growth: [[2024, 342000], [2025, 906000]],
       assets: [['Repair tools', 26000, 'Self-declared'], ['Accessory stock', 35000, 'Self-declared']],
       loans: [['Stall deposit', 25000, 2025]], history: 'olmolm', proofs: [0, 1],
       risks: ['Outside your area: hard to visit or follow up.', '2 instalments missed and 2 paid late.', 'Address, bank statement and work proof not verified.'],
-      req: { amount: 80000, title: 'Stall expansion and new stock', reason: 'I want to rent the space next to my stall and keep more accessories to increase daily sales.', use: [['Rent deposit', 40000], ['Accessory stock', 30000], ['Display racks', 10000]], rate: 19, months: 12, funded: 6000 }
+      req: { amount: 80000, title: 'Stall expansion and new stock', reason: 'I want to rent the space next to my stall and keep more accessories to increase daily sales.', use: [['Rent deposit', 40000], ['Accessory stock', 90000], ['Display racks', 10000]], rate: 19, months: 12, funded: 6000 }
     },
     {
       id: 'greenfield', name: 'Greenfield Agro Traders', type: 'business', area: 'Latur', dLat: 0.295, dLng: -0.235, work: 'Grain trading, 3 years', since: 2025,
       about: 'Buys pulses from farmers and sells to mills.',
-      inflow: [420, 380, 290, 210, 240, 190, 260, 310, 450, 520, 390, 330], spend: 305000, emi: 22000,
-      growthLabel: 'Yearly turnover', growth: [[2023, 3600000], [2024, 4300000], [2025, 3990000]],
+      inflow: [420, 380, 290, 210, 240, 190, 260, 310, 450, 520, 390, 390], spend: 905000, emi: 22000,
+      growthLabel: 'Yearly turnover', growth: [[2023, 3600000], [2024, 4900000], [2025, 3990000]],
       assets: [['Weighing equipment', 60000, 'Bill seen'], ['Grain stock', 380000, 'Self-declared']],
       loans: [['Season purchase', 200000, 2025]], history: 'ooolloom', proofs: [0, 1, 3, 4],
       risks: ['Outside your area: hard to visit or follow up.', 'Commodity prices can cause sudden losses.', 'Address visit not done.'],
-      req: { amount: 250000, title: 'Tur dal purchase for the season', reason: 'Buying tur at harvest and selling to mills over the following months needs more working capital.', use: [['Grain purchase', 220000], ['Storage and bags', 30000]], rate: 18, months: 12, funded: 40000 }
+      req: { amount: 250000, title: 'Tur dal purchase for the season', reason: 'Buying tur at harvest and selling to mills over the following months needs more working capital.', use: [['Grain purchase', 220000], ['Storage and bags', 90000]], rate: 18, months: 12, funded: 40000 }
     }
   ];
 
-  const PERKS = [
+  const DEFAULT_PERKS = [
     {
       id: 'chai', borrowerId: 'pawar', shop: 'Pawar Shengdana Chutney Unit', area: 'Budhwar Peth',
       offer: 'Complimentary roasted shengdana sample pack',
@@ -858,15 +946,18 @@
 
   /* ================= 3. Saved state & Distance Circle Logic ================= */
 
-  const KEY = 'apnasaath-lend-v7';
+  const KEY = 'apnasaath-lend-v8';
   const blank = () => ({
     user: null,
     loggedIn: false,
     authMode: 'signin', // 'signin' | 'register'
+    role: 'lender',     // 'lender' | 'borrower'
     termsAccepted: false,
     lang: 'en',
     gps: { lat: DEFAULT_GPS.lat, lng: DEFAULT_GPS.lng, status: 'default', coordsText: '17.6599° N, 75.9064° E' },
     loans: [],
+    customProfiles: [],
+    customPerks: [],
     compare: [],
     perks: [],
     chats: {}
@@ -880,6 +971,11 @@
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
   const t = key => (I18N[S.lang] && I18N[S.lang][key]) || I18N.en[key] || key;
+
+  const allProfiles = () => [...(S.customProfiles || []), ...PROFILES];
+  const allPerks = () => [...(S.customPerks || []), ...PERKS];
+  const PROFILES = DEFAULT_PROFILES;
+  const PERKS = DEFAULT_PERKS;
 
   function getAskerCoords(p) {
     const baseLat = Number.isFinite(S.gps.lat) ? S.gps.lat : DEFAULT_GPS.lat;
@@ -929,7 +1025,7 @@
     ];
   }
 
-  const profile = id => PROFILES.find(p => p.id === id);
+  const profile = id => allProfiles().find(p => p.id === id);
   const lentTo = id => sum(S.loans.filter(l => l.partyId === id).map(l => l.amount));
   const fundedFor = p => p.req.funded + lentTo(p.id);
   const lendRoom = p => Math.max(0, Math.min(LIMIT.perBorrower - lentTo(p.id), p.req.amount - fundedFor(p)));
@@ -993,7 +1089,7 @@
     save();
   }
 
-  /* ================= 4. Legal Modal & Map with 10 km / 30 km Circles ================= */
+  /* ================= 4. Legal Modal & Map with 10 km / 90 km Circles ================= */
 
   let activeModalDoc = null;
 
@@ -1170,7 +1266,7 @@
     }).addTo(mapInstance).bindPopup(`<strong>${esc(S.user ? S.user.name : 'You')}</strong><br>${esc(S.gps.coordsText)}`);
 
     const pinColor = { local: '#0b7f5f', nearby: '#9a5b00', outside: '#b92f2b' };
-    PROFILES.forEach(p => {
+    allProfiles().forEach(p => {
       const pos = getAskerCoords(p);
       const dist = getCircleByDistance(p);
       L.circleMarker([pos.lat, pos.lng], {
@@ -1223,7 +1319,7 @@
         : `${t('gpsFallback')} (${S.gps.coordsText})`;
 
     const counts = { local: 0, nearby: 0, outside: 0 };
-    PROFILES.forEach(p => { counts[getCircleByDistance(p).tier] += 1; });
+    allProfiles().forEach(p => { counts[getCircleByDistance(p).tier] += 1; });
 
     return `<div class="card">
       <span class="gps-status num" id="gpsStatusText">${esc(statusText)}</span>
@@ -1239,6 +1335,7 @@
 
   screens.login = () => {
     const isRegister = S.authMode === 'register';
+    const isBorrower = S.role === 'borrower';
     const u = S.user || {};
 
     return {
@@ -1258,6 +1355,13 @@
             <button type="button" data-auth-mode="signin" aria-pressed="${!isRegister}">${esc(t('signInTab'))}</button>
             <button type="button" data-auth-mode="register" aria-pressed="${isRegister}">${esc(t('registerTab'))}</button>
           </div>
+
+          <label class="field"><span>${esc(t('roleLabel'))}</span>
+            <div class="segmented" role="group" aria-label="${esc(t('roleLabel'))}">
+              <button type="button" data-role-mode="lender" aria-pressed="${!isBorrower}">${esc(t('roleLender'))}</button>
+              <button type="button" data-role-mode="borrower" aria-pressed="${isBorrower}">${esc(t('roleBorrower'))}</button>
+            </div>
+          </label>
 
           ${isRegister ? `
             <label class="field"><span>${esc(t('fullName'))}</span><input name="name" autocomplete="name" maxlength="60" placeholder="${esc(t('namePlaceholder'))}" value="${esc(u.name || '')}"></label>
@@ -1310,7 +1414,208 @@
     };
   };
 
+  /* ---------------- Borrower Portal Screen ---------------- */
+  screens.borrower = () => {
+    const myRequests = (S.customProfiles || []);
+    const totalReq = sum(myRequests.map(p => p.req.amount));
+    const totalFunded = sum(myRequests.map(p => fundedFor(p)));
+
+    return {
+      title: t('borrowerDashTitle'),
+      tab: 'borrower',
+      html: `
+        <p class="hello">${esc(t('namaste'))}, <strong>${esc(S.user.name)}</strong> · <span class="chip plain">${esc(t('roleBorrower'))}</span></p>
+
+        <div class="card summary" style="margin-bottom:18px;">
+          <p class="muted">${esc(t('borrowerSummaryTitle'))}</p>
+          <p class="big">${inr(totalReq)}</p>
+          <dl class="stats">
+            <div><dt>${esc(t('borrowerFundedLabel'))}</dt><dd class="status-paid">${inr(totalFunded)}</dd></div>
+            <div><dt>${esc(t('yetToCome'))}</dt><dd>${inr(Math.max(0, totalReq - totalFunded))}</dd></div>
+            <div><dt>${esc(t('borrowerOpenRequests'))}</dt><dd>${myRequests.length}</dd></div>
+          </dl>
+        </div>
+
+        <form id="borrowerCreateForm" class="card" novalidate>
+          <h2 style="margin-bottom:12px;">${esc(t('borrowerNewTitle'))}</h2>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerBusinessLabel'))}</span>
+              <input name="bizName" maxlength="60" value="${esc(S.user.name)}" required>
+            </label>
+            <label class="field"><span>${esc(t('borrowerWorkLabel'))}</span>
+              <input name="work" maxlength="60" placeholder="e.g. Food unit, 4 years" required>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerAreaLabel'))}</span>
+              <input name="area" maxlength="50" value="Jule Solapur" required>
+            </label>
+            <label class="field"><span>${esc(t('borrowerAmountLabel'))}</span>
+              <input name="amount" type="number" inputmode="numeric" min="1000" max="500000" step="500" value="35000" required>
+            </label>
+          </div>
+
+          <label class="field"><span>${esc(t('borrowerTitleLabel'))}</span>
+            <input name="reqTitle" maxlength="70" placeholder="e.g. Commercial mixer & packaging stock" required>
+          </label>
+
+          <label class="field"><span>${esc(t('borrowerReasonLabel'))}</span>
+            <textarea name="reason" maxlength="400" placeholder="Explain how the funds will grow daily revenue and support monthly instalments..." required></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerRateLabel'))}</span>
+              <select name="rate">${[10, 11, 12, 13, 14, 15, 16, 18].map(r => `<option value="${r}" ${r === 13 ? 'selected' : ''}>${r}% p.a.</option>`).join('')}</select>
+            </label>
+            <label class="field"><span>${esc(t('borrowerTenureLabel'))}</span>
+              <select name="months">${[6, 9, 12, 18, 24, 36].map(m => `<option value="${m}" ${m === 12 ? 'selected' : ''}>${m} ${esc(t('monthsLabel'))}</option>`).join('')}</select>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerInflowLabel'))}</span>
+              <input name="inflow" type="number" inputmode="numeric" min="5000" step="1000" value="65000" required>
+            </label>
+            <label class="field"><span>${esc(t('borrowerSpendLabel'))}</span>
+              <input name="spend" type="number" inputmode="numeric" min="1000" step="1000" value="42000" required>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerUseItemLabel'))}</span>
+              <input name="useItem" maxlength="50" value="Equipment & working stock" required>
+            </label>
+            <label class="field"><span>${esc(t('borrowerAssetsLabel'))}</span>
+              <input name="assetVal" type="number" inputmode="numeric" min="0" step="5000" value="150000" required>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field"><span>${esc(t('borrowerPerkOfferLabel'))}</span>
+              <input name="perkOffer" maxlength="80" placeholder="e.g. 10% off store purchase">
+            </label>
+            <label class="field"><span>${esc(t('borrowerPerkCodeLabel'))}</span>
+              <input name="perkCode" maxlength="16" style="text-transform:uppercase" placeholder="e.g. SAATH10">
+            </label>
+          </div>
+
+          <p class="notice info" id="borrowerEmiNote" style="margin-bottom:12px;"></p>
+          <p class="error" id="borrowerError" role="alert"></p>
+          <button type="submit" class="btn">${esc(t('borrowerPublishBtn'))}</button>
+        </form>
+
+        ${myRequests.length ? `
+          <section class="section">
+            <div class="section-head"><h2>${esc(t('borrowerMyListTitle'))}</h2></div>
+            <div class="list">${myRequests.map(personRow).join('')}</div>
+          </section>
+        ` : ''}
+      `,
+      after() {
+        const form = $('#borrowerCreateForm');
+        if (!form) return;
+        const updatePreview = () => {
+          const amt = Number(form.elements.amount.value) || 0;
+          const rate = Number(form.elements.rate.value) || 13;
+          const months = Number(form.elements.months.value) || 12;
+          const emi = emiOf(amt, rate, months);
+          $('#borrowerEmiNote').textContent = amt >= 1000
+            ? `${t('monthlyInstalment')}: ${inr(emi)} × ${months} ${t('monthsLabel')}`
+            : '';
+        };
+        form.addEventListener('input', updatePreview);
+        updatePreview();
+
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const err = $('#borrowerError');
+          err.textContent = '';
+
+          const bizName = form.elements.bizName.value.trim() || S.user.name;
+          const work = form.elements.work.value.trim() || 'Local enterprise';
+          const area = form.elements.area.value.trim() || 'Solapur';
+          const amount = Math.round(Number(form.elements.amount.value));
+          const reqTitle = form.elements.reqTitle.value.trim();
+          const reason = form.elements.reason.value.trim();
+          const rate = Number(form.elements.rate.value) || 13;
+          const months = Number(form.elements.months.value) || 12;
+          const inflowVal = Math.max(5000, Math.round(Number(form.elements.inflow.value) || 50000));
+          const spendVal = Math.max(1000, Math.round(Number(form.elements.spend.value) || 90000));
+          const useItem = form.elements.useItem.value.trim() || 'Business equipment & stock';
+          const assetVal = Math.max(0, Math.round(Number(form.elements.assetVal.value) || 100000));
+          const perkOffer = form.elements.perkOffer.value.trim();
+          const perkCode = (form.elements.perkCode.value.trim() || 'SAATHNEW').toUpperCase();
+
+          if (!(amount >= 1000 && amount <= 500000)) {
+            err.textContent = `${t('borrowerAmountLabel')} (₹1,000 – ₹5,00,000)`;
+            return;
+          }
+          if (reqTitle.length < 4 || reason.length < 10) {
+            err.textContent = `${t('borrowerTitleLabel')} & ${t('borrowerReasonLabel')}`;
+            return;
+          }
+
+          const newId = 'cust_' + Date.now().toString(36);
+          const kVal = Math.max(5, Math.round(inflowVal / 1000));
+          const series = Array.from({ length: 12 }, (_, idx) => Math.max(4, Math.round(kVal * (0.82 + idx * 0.018))));
+
+          S.customProfiles.unshift({
+            id: newId,
+            name: bizName,
+            type: 'business',
+            area,
+            dLat: 0.015,
+            dLng: 0.018,
+            work,
+            since: 2026,
+            about: reason,
+            inflow: series,
+            spend: spendVal,
+            emi: 0,
+            growthLabel: 'Yearly turnover',
+            growth: [[2025, inflowVal * 10], [2026, inflowVal * 12]],
+            assets: [['Declared business assets', assetVal, 'Self-declared']],
+            loans: [],
+            history: 'oooooo',
+            proofs: [0, 1, 2, 3],
+            risks: ['New community listing; review cash flow and instalment schedule carefully.'],
+            req: {
+              amount,
+              title: reqTitle,
+              reason,
+              use: [[useItem, amount]],
+              rate,
+              months,
+              funded: 0
+            }
+          });
+
+          if (perkOffer) {
+            S.customPerks.unshift({
+              id: 'perk_' + Date.now().toString(36),
+              borrowerId: newId,
+              shop: bizName,
+              area,
+              offer: perkOffer,
+              why: `Offered by ${bizName} (${area}) for community lenders.`,
+              code: perkCode
+            });
+          }
+
+          save();
+          render();
+          toast(t('borrowerPublishedToast'));
+        });
+      }
+    };
+  };
+
+  /* ---------------- Lender Home Screen ---------------- */
   screens.home = () => {
+    if (S.role === 'borrower') return screens.borrower();
+
     const lent = S.loans.filter(l => l.side === 'lent');
     const paid = lent.flatMap(l => l.schedule.filter(i => i.paidOn));
     const months = Array.from({ length: 6 }, (_, i) => addMonths(new Date(new Date().getFullYear(), new Date().getMonth(), 1), i - 5));
@@ -1331,7 +1636,7 @@
       ${chart('line', months.map(m => m.toLocaleDateString('en-IN', { month: 'short' })), totals, t('receivedChartTitle'))}
     </div>`;
 
-    const featured = PROFILES.filter(p => getCircleByDistance(p).tier === 'local').slice(0, 4);
+    const featured = allProfiles().filter(p => getCircleByDistance(p).tier === 'local').slice(0, 4);
     return {
       tab: 'home',
       html: `<p class="hello">${esc(t('namaste'))}, <strong>${esc(S.user.name.split(' ')[0])}</strong> · ${esc(LANGS[S.lang] || 'English')}</p>
@@ -1354,7 +1659,7 @@
   function exploreResults() {
     const order = { local: 0, nearby: 1, outside: 2 };
     const q = filter.q.trim().toLowerCase();
-    const enriched = PROFILES.map(p => ({ p, dist: getCircleByDistance(p), ctx: context(p) }));
+    const enriched = allProfiles().map(p => ({ p, dist: getCircleByDistance(p), ctx: context(p) }));
     const list = enriched.filter(({ p, dist }) =>
       (filter.circle === 'all' || dist.tier === filter.circle) &&
       (filter.type === 'all' || p.type === filter.type) &&
@@ -1402,7 +1707,7 @@
     const mine = lentTo(p.id);
     const inCompare = S.compare.includes(p.id);
     const fullText = funded >= r.amount ? t('funded') : t('yetToCome');
-    const linkedPerks = PERKS.filter(pk => pk.borrowerId === p.id);
+    const linkedPerks = allPerks().filter(pk => pk.borrowerId === p.id);
     return {
       title: p.name, back: true, tab: 'home',
       dock: `<div class="dock"><div><strong>${inr(r.amount)}</strong><span>${r.rate}${esc(t('aYear'))} · ${r.months} ${esc(t('monthsLabel'))}</span></div>
@@ -1475,13 +1780,12 @@
     };
   };
 
-  function agreementForm({ title, lender, borrower, purpose, rate, months, circleTier, max, min }) {
-    const checks = [
-      LEGAL_DOCS.terms[S.lang].paras[0],
-      LEGAL_DOCS.privacy[S.lang].paras[0],
-      LEGAL_DOCS.terms[S.lang].paras[1]
-    ];
+  /* ---------------- Updated Agreement Terms & Risk Disclosures ---------------- */
+function agreementForm({ title, lender, borrower, rate, months, circleTier, max, min }) {
+    const termParas = LEGAL_DOCS.terms[S.lang].paras;
+    const checks = [...LEGAL_DOCS.terms[S.lang].bullets];
     if (circleTier === 'outside') checks.push(CIRCLES.outside.warn);
+
     return {
       title, back: true, tab: 'home',
       html: `<form id="signForm" class="stack" novalidate>
@@ -1492,10 +1796,9 @@
         <div class="card doc"><h2>${esc(t('loanAgreementTitle'))}</h2><p class="small muted">${esc(t('demoDocNote'))}</p>
           <div id="terms"></div>
           <h3>${esc(t('termsHeading'))}</h3><ol>
-            <li>${esc(lender)} → ${esc(borrower)}: ${esc(purpose)}.</li>
+            <li>${esc(termParas[0])}</li>
             <li>${esc(t('monthlyInstalment'))} (${months} ${esc(t('monthsLabel'))}, ${rate}${esc(t('aYear'))}).</li>
-            <li>${esc(LEGAL_DOCS.terms[S.lang].paras[0])}</li>
-            <li>${esc(LEGAL_DOCS.terms[S.lang].paras[1])}</li></ol></div>
+            <li>${esc(termParas[1])}</li></ol></div>
         <div class="card"><h3>${esc(t('riskDisclosures'))}</h3>${checks.map(txt => `<label class="check"><input type="checkbox" class="agree">${esc(txt)}</label>`).join('')}</div>
         <div class="card"><label class="field signature"><span>${esc(t('typeFullNameSign'))}: ${esc(S.user.name)}</span><input id="sign" autocomplete="off" maxlength="50" placeholder="${esc(t('yourFullName'))}"></label>
           <p class="error" id="signHint" aria-live="polite"></p><button class="btn" id="signBtn" type="submit" disabled>${esc(t('signAgreementBtn'))}</button></div></form>`,
@@ -1536,7 +1839,7 @@
     const max = lendRoom(p);
     const dist = getCircleByDistance(p);
     if (max < LIMIT.minLend) return { title: t('tabLoans'), back: true, tab: 'home', html: empty(t('funded'), t('scoreNote'), `#/p/${p.id}`, t('seeRequest')) };
-    const view = agreementForm({ title: t('reviewSignTitle'), lender: S.user.name, borrower: p.name, purpose: p.req.title, rate: p.req.rate, months: p.req.months, circleTier: dist.tier, max, min: LIMIT.minLend });
+    const view = agreementForm({ title: t('reviewSignTitle'), lender: S.user.name, borrower: p.name, rate: p.req.rate, months: p.req.months, circleTier: dist.tier, max, min: LIMIT.minLend });
     view.onSign = (amount, signedName) => {
       const loan = makeLoan({ partyId: p.id, party: p.name, purpose: p.req.title, amount, rate: p.req.rate, months: p.req.months, signedName });
       S.loans.unshift(loan); save(); location.replace('#/signed/' + loan.id);
@@ -1610,8 +1913,8 @@
     };
   };
 
-screens.perks = () => {
-    const unlockedPerks = PERKS.filter(p => lentTo(p.borrowerId) > 0);
+  screens.perks = () => {
+    const unlockedPerks = allPerks().filter(p => lentTo(p.borrowerId) > 0);
 
     return {
       title: t('tabPerks'), tab: 'perks',
@@ -1635,13 +1938,20 @@ screens.perks = () => {
 
   screens.account = () => {
     const u = S.user || {};
+    const isBorrower = S.role === 'borrower';
     return {
       title: t('accountTitle'), back: true,
       html: `<div class="stack">
-        <div class="card"><div class="profile-head">${avatar(u.name || 'Member', 'person', 'lg')}<div><h2>${esc(u.name || 'Member')}</h2><p class="muted">${esc(t('lenderAccount'))}</p></div></div></div>
+        <div class="card"><div class="profile-head">${avatar(u.name || 'Member', 'person', 'lg')}<div><h2>${esc(u.name || 'Member')}</h2><p class="muted">${esc(isBorrower ? t('borrowerAccount') : t('lenderAccount'))}</p></div></div></div>
         <div class="card">
           <h3>${esc(t('settingsTitle'))}</h3>
-          <label class="field" style="margin-top:10px"><span>${esc(t('language'))}</span>
+          <label class="field" style="margin-top:10px"><span>${esc(t('roleLabel'))}</span>
+            <select id="accountRoleSelect">
+              <option value="lender" ${!isBorrower ? 'selected' : ''}>${esc(t('roleLender'))}</option>
+              <option value="borrower" ${isBorrower ? 'selected' : ''}>${esc(t('roleBorrower'))}</option>
+            </select>
+          </label>
+          <label class="field"><span>${esc(t('language'))}</span>
             <select id="accountLangSelect">${Object.entries(LANGS).map(([k, label]) => `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${label}</option>`).join('')}</select>
           </label>
           <p class="small muted" style="margin-bottom:8px">${esc(t('circleRuleNote'))}</p>
@@ -1665,6 +1975,14 @@ screens.perks = () => {
         <button class="btn ghost" data-action="logout">${esc(t('logout'))}</button>
         <button class="btn ghost" data-action="reset">${esc(t('resetDemo'))}</button></div>`,
       after() {
+        const roleSel = $('#accountRoleSelect');
+        if (roleSel) {
+          roleSel.addEventListener('change', e => {
+            S.role = e.target.value;
+            save();
+            location.replace(S.role === 'borrower' ? '#/borrower' : '#/home');
+          });
+        }
         const sel = $('#accountLangSelect');
         if (sel) {
           sel.addEventListener('change', e => {
@@ -1682,17 +2000,24 @@ screens.perks = () => {
 
   /* ================= 6. Router and events ================= */
 
-  const TABS = [
+  const LENDER_TABS = [
     ['home', () => t('tabHome'), ICON.home],
     ['loans', () => t('tabLoans'), ICON.loans],
     ['perks', () => t('tabPerks'), ICON.gift]
+  ];
+  const BORROWER_TABS = [
+    ['borrower', () => t('tabHome'), ICON.home],
+    ['explore', () => t('quickExplore'), ICON.search]
   ];
   let lastHash = null, depth = -1;
 
   function render() {
     let [name, param] = location.hash.replace(/^#\//, '').split('/');
     if (!S.loggedIn && name !== 'login') { location.replace('#/login'); return; }
-    if (S.loggedIn && (!name || name === 'login')) { location.replace('#/home'); return; }
+    if (S.loggedIn && (!name || name === 'login')) {
+      location.replace(S.role === 'borrower' ? '#/borrower' : '#/home');
+      return;
+    }
     const changed = location.hash !== lastHash;
     if (history.state && typeof history.state.d === 'number') depth = history.state.d;
     else history.replaceState({ d: ++depth }, '');
@@ -1703,15 +2028,18 @@ screens.perks = () => {
     if (name === 'explore' && param) { history.replaceState(history.state, '', '#/explore'); lastHash = '#/explore'; }
 
     const app = $('#app'), top = $('#topbar'), nav = $('#tabbar');
+    const isHomeLike = name === 'home' || name === 'borrower';
+    const tabs = S.role === 'borrower' ? BORROWER_TABS : LENDER_TABS;
+
     top.hidden = name === 'login';
     nav.hidden = name === 'login';
     app.classList.toggle('has-nav', name !== 'login');
     app.classList.toggle('has-dock', !!view.dock);
     if (name !== 'login') {
       top.innerHTML = (view.back ? `<button class="icon-btn" data-action="back" aria-label="${esc(t('tabHome'))}">${ICON.back}</button>` : '')
-        + (name === 'home' ? `<span class="brand">${logo}ApnaSaath</span>` : `<h1>${esc(view.title)}</h1>`)
+        + (isHomeLike ? `<span class="brand">${logo}ApnaSaath</span>` : `<h1>${esc(view.title)}</h1>`)
         + `<a class="avatar btn-like" href="#/account" aria-label="${esc(t('accountTitle'))}">${esc(initials(S.user.name))}</a>`;
-      nav.innerHTML = TABS.map(([k, labelFn, i]) => `<a href="#/${k}" ${view.tab === k ? 'aria-current="page"' : ''}>${i}<span>${esc(labelFn())}</span></a>`).join('');
+      nav.innerHTML = tabs.map(([k, labelFn, i]) => `<a href="#/${k}" ${view.tab === k ? 'aria-current="page"' : ''}>${i}<span>${esc(labelFn())}</span></a>`).join('');
     }
     $('#view').innerHTML = view.html;
     $('#dock').innerHTML = view.dock || '';
@@ -1739,18 +2067,24 @@ screens.perks = () => {
       const currentGps = S.gps;
       const currentTerms = S.termsAccepted;
       const currentChats = S.chats;
+      const currentRole = S.role;
+      const currentCustomProfiles = S.customProfiles;
+      const currentCustomPerks = S.customPerks;
       S = blank();
       S.lang = currentLang;
       S.gps = currentGps;
       S.termsAccepted = currentTerms;
       S.chats = currentChats;
+      S.role = currentRole;
+      S.customProfiles = currentCustomProfiles;
+      S.customPerks = currentCustomPerks;
       S.loans = seedLoans(userObj.name);
     }
     S.termsAccepted = true;
     S.user = Object.assign({}, S.user || {}, userObj);
     S.loggedIn = true;
     save();
-    location.replace('#/home');
+    location.replace(S.role === 'borrower' ? '#/borrower' : '#/home');
     syncGpsAutomatically();
   }
 
@@ -1764,6 +2098,14 @@ screens.perks = () => {
         if (S.authMode === 'signin') {
           S.lang = 'en';
         }
+        save();
+        render();
+      });
+    });
+
+    $$('[data-role-mode]', f).forEach(btn => {
+      btn.addEventListener('click', () => {
+        S.role = btn.dataset.roleMode;
         save();
         render();
       });
@@ -1888,7 +2230,7 @@ screens.perks = () => {
       S.lang = 'en';
       completeAuth({ name: 'Judges', mobile: '9000000000', email: 'judges@example.com' });
     },
-    back: () => { if (depth > 0) history.back(); else location.hash = '#/home'; },
+    back: () => { if (depth > 0) history.back(); else location.hash = S.role === 'borrower' ? '#/borrower' : '#/home'; },
     jump: () => $('#request').scrollIntoView({ behavior: 'smooth', block: 'start' }),
     toggleLoanChat: el => {
       openChatLoanId = openChatLoanId === el.dataset.id ? null : el.dataset.id;
@@ -1910,9 +2252,10 @@ screens.perks = () => {
     logout: () => { S.loggedIn = false; save(); location.hash = '#/login'; },
     reset: () => {
       if (!window.confirm(t('resetDemo') + '?')) return;
-      const user = S.user, lang = S.lang, gps = S.gps, terms = S.termsAccepted, authMode = S.authMode;
-      S = blank(); S.user = user; S.lang = lang; S.gps = gps; S.termsAccepted = terms; S.authMode = authMode; S.loggedIn = true; S.loans = seedLoans(user.name); save();
-      location.hash = '#/home'; toast(t('resetDemo'));
+      const user = S.user, lang = S.lang, gps = S.gps, terms = S.termsAccepted, authMode = S.authMode, role = S.role;
+      S = blank(); S.user = user; S.lang = lang; S.gps = gps; S.termsAccepted = terms; S.authMode = authMode; S.role = role; S.loggedIn = true; S.loans = seedLoans(user.name); save();
+      location.hash = S.role === 'borrower' ? '#/borrower' : '#/home';
+      toast(t('resetDemo'));
     }
   };
 
