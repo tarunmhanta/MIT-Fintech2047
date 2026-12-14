@@ -412,3 +412,35 @@ th { color: var(--muted); font-weight: 600; }
   body, .app { background: #fff; box-shadow: none; }
   .card { border: 0; padding: 0; }
 }
+/* ---------- Win Popup Styling ---------- */
+.win-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--marigold-soft);
+  color: var(--ink);
+  border: 1px solid var(--marigold);
+  font-weight: 800;
+  font-size: .82rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.win-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 215px;
+  object-fit: contain;
+  background: #f4f5f9;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin: 0 auto 12px;
+}
+
+.modal-body p {
+  font-size: .88rem;
+  line-height: 1.4;
+}
