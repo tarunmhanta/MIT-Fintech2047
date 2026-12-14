@@ -7,7 +7,7 @@
   /* ================= 1. Rules, languages and sample data ================= */
 
   const LIMIT = { perBorrower: 50000, borrowerTotal: 1000000, months: 36, minLend: 1000 };
-  const DIST_BANDS = { localMaxKm: 10, nearbyMaxKm: 90 };
+  const DIST_BANDS = { localMaxKm: 10, nearbyMaxKm: 30 };
 
   const LANGS = {
     en: 'English',
@@ -25,41 +25,41 @@
         ],
         bullets: [
           'Data stays in your browser local storage unless reset.',
-          'Circle radius rules: Local = up to 10 km, Nearby = 11–90 km, Outside = above 90 km from your GPS position.',
+          'Circle radius rules: Local = up to 10 km, Nearby = 11–90 km, Outside = above 30 km from your GPS position.',
           'You can change your language anytime inside My account.'
         ]
       },
       hi: {
         title: 'गोपनीयता नीति (Privacy Policy)',
         paras: [
-          'ApnaSaath इस प्रोटोटाइप में आपका नाम, संपर्क विवरण, PAN, बैंक विवरण और GPS स्थान लोकल (0–10 किमी), नज़दीकी (11–90 किमी) और बाहरी (>90 किमी) सर्कल दिखाने के लिए उपयोग करता है।',
+          'ApnaSaath इस प्रोटोटाइप में आपका नाम, संपर्क विवरण, PAN, बैंक विवरण और GPS स्थान लोकल (0–10 किमी), नज़दीकी (11–30 किमी) और बाहरी (>30 किमी) सर्कल दिखाने के लिए उपयोग करता है।',
           'सार्वजनिक कार्ड पर पूरा पता नहीं दिखाया जाता और कोई वास्तविक बैंक या पहचान दस्तावेज़ नहीं लिया जाता।'
         ],
         bullets: [
           'डेटा रीसेट होने तक आपके ब्राउज़र में सहेजा जाता है।',
-          'सर्कल दूरी नियम: लोकल = 0–10 किमी, नज़दीकी = 11–90 किमी, बाहरी = 90 किमी से अधिक।',
+          'सर्कल दूरी नियम: लोकल = 0–10 किमी, नज़दीकी = 11–30 किमी, बाहरी = 30 किमी से अधिक।',
           'आप माय अकाउंट से कभी भी भाषा बदल सकते हैं।'
         ]
       },
       mr: {
         title: 'गोपनीयता धोरण (Privacy Policy)',
         paras: [
-          'या प्रोटोटाइपमध्ये तुमचे नाव, संपर्क तपशील, PAN, बँक तपशील आणि GPS स्थान लोकल (0–10 किमी), जवळचे (11–90 किमी) आणि बाहेरील (>90 किमी) सर्कल दाखवण्यासाठी वापरले जाते.',
+          'या प्रोटोटाइपमध्ये तुमचे नाव, संपर्क तपशील, PAN, बँक तपशील आणि GPS स्थान लोकल (0–10 किमी), जवळचे (11–30 किमी) आणि बाहेरील (>30 किमी) सर्कल दाखवण्यासाठी वापरले जाते.',
           'सार्वजनिक कार्डवर संपूर्ण पत्ता दाखवला जात नाही आणि कोणतीही खरी बँक किंवा ओळख कागदपत्रे घेतली जात नाहीत.'
         ],
         bullets: [
           'डेटा रीसेट होईपर्यंत तुमच्या ब्राउझरमध्ये राहतो.',
-          'सर्कल अंतर नियम: लोकल = 0–10 किमी, जवळचे = 11–90 किमी, बाहेरील = 90 किमीपेक्षा जास्त.',
+          'सर्कल अंतर नियम: लोकल = 0–10 किमी, जवळचे = 11–30 किमी, बाहेरील = 30 किमीपेक्षा जास्त.',
           'माय अकाउंटमधून तुम्ही कधीही भाषा बदलू शकता.'
         ]
       }
     },
-terms: {
+    terms: {
       en: {
         title: 'Terms & Conditions and Risk Disclosure',
         paras: [
-          'Nature of Platform & Intermediary Role: ApnaSaath ("the Platform") operates strictly as a Peer-to-Peer (P2P) lending facilitator connecting individual lenders with individual borrowers. The Platform is not a bank, does not accept public deposits, and does not lend from its own balance sheet.',
-          'Under RBI peer-to-peer lending guidelines, you acknowledge that peer and community lending involves credit risk: borrowers may pay late or default, and returns are not guaranteed.'
+          '1) Nature of Platform & Intermediary Role: ApnaSaath ("the Platform") operates strictly as a Peer-to-Peer (P2P) lending facilitator connecting individual lenders with individual borrowers. The Platform is not a bank, does not accept public deposits, and does not lend from its own balance sheet.',
+          '2) Under RBI peer-to-peer lending guidelines, you acknowledge that peer and community lending involves credit risk: borrowers may pay late or default, and returns are not guaranteed.'
         ],
         bullets: [
           '1) Credit & Default Risk: The User hereby acknowledges that social and peer-to-peer lending is entirely unsecured. Borrowers may delay payments, make partial payments, or completely default on their obligations. One hundred percent (100%) of the credit and default risk is borne solely by the lender, and neither principal nor interest returns are guaranteed.',
@@ -275,7 +275,6 @@ terms: {
       logout: 'Log out',
       resetDemo: 'Reset demo data',
 
-      // Borrower portal strings
       borrowerDashTitle: 'Borrower Dashboard',
       borrowerSummaryTitle: 'Total funding requested',
       borrowerFundedLabel: 'Funded so far',
@@ -353,7 +352,7 @@ terms: {
       gpsFetching: 'GPS स्थान लिया जा रहा है...',
       gpsFallback: 'GPS फ़ॉलबैक सक्रिय · सोलापुर के आसपास अनुरोधकर्ता मैप पर',
       mapTapHint: 'प्रोफ़ाइल खोलने के लिए पिन पर टैप करें। गोल = व्यक्ति, चौकोर = व्यवसाय।',
-      circleRuleNote: 'लोकल: 0–10 किमी · नज़दीकी: 11–90 किमी · बाहरी: >90 किमी',
+      circleRuleNote: 'लोकल: 0–10 किमी · नज़दीकी: 11–30 किमी · बाहरी: >30 किमी',
       localAsking: 'आपके लोकल सर्कल में अनुरोध',
       seeAll: 'सभी देखें',
       tabHome: 'होम',
@@ -556,7 +555,7 @@ terms: {
       gpsFetching: 'GPS स्थान घेत आहोत...',
       gpsFallback: 'GPS उपलब्ध नाही · सोलापूर परिसरात विनंतीदार नकाशावर',
       mapTapHint: 'प्रोफाइल उघडण्यासाठी पिनवर टॅप करा. वर्तुळ = व्यक्ती, चौकोन = व्यवसाय.',
-      circleRuleNote: 'लोकल: 0–10 किमी · जवळचे: 11–90 किमी · बाहेरील: >90 किमी',
+      circleRuleNote: 'लोकल: 0–10 किमी · जवळचे: 11–30 किमी · बाहेरील: >30 किमी',
       localAsking: 'तुमच्या लोकल सर्कलमधील विनंती',
       seeAll: 'सर्व पहा',
       tabHome: 'होम',
@@ -744,11 +743,11 @@ terms: {
       id: 'Aditya', name: 'Aditya Shalgar', type: 'person', area: 'Jule Solapur', dLat: 0.032, dLng: 0.041, work: 'Tailor, 9 years', since: 2023,
       about: 'Stitches school uniforms and blouses from home with one helper. Orders rise sharply before the school year.',
       inflow: [24, 26, 23, 31, 38, 42, 27, 28, 29, 33, 35, 34], spend: 19000, emi: 0,
-      growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 905000], [2025, 362000]],
+      growthLabel: 'Yearly income', growth: [[2022, 214000], [2023, 252000], [2024, 305000], [2025, 362000]],
       assets: [['2 sewing machines', 28000, 'Bill seen'], ['Savings deposit', 45000, 'Statement seen'], ['Two-wheeler', 38000, 'RC seen']],
-      loans: [['Machine purchase', 25000, 2024], ['School season cloth', 90000, 2025]], history: 'oooooooooooooooooo', proofs: [0, 1, 2, 3, 4],
+      loans: [['Machine purchase', 25000, 2024], ['School season cloth', 30000, 2025]], history: 'oooooooooooooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Income is seasonal and lowest after the uniform season.', 'The business depends on one person’s health.'],
-      req: { amount: 40000, title: 'Two second-hand uniform stitching machines', reason: 'I have confirmed uniform orders from two schools for June. Two more machines and a second helper will let me finish them on time instead of turning work away.', use: [['2 industrial machines', 32000], ['Table, motor and fitting', 5000], ['First thread stock', 9000]], rate: 13, months: 12, funded: 15000 }
+      req: { amount: 40000, title: 'Two second-hand uniform stitching machines', reason: 'I have confirmed uniform orders from two schools for June. Two more machines and a second helper will let me finish them on time instead of turning work away.', use: [['2 industrial machines', 32000], ['Table, motor and fitting', 5000], ['First thread stock', 3000]], rate: 13, months: 12, funded: 15000 }
     },
     {
       id: 'pawar', name: 'Pawar Shengdana Chutney Unit', type: 'business', area: 'Budhwar Peth', dLat: 0.045, dLng: -0.028, work: 'Food unit, 6 years', since: 2024,
@@ -757,7 +756,7 @@ terms: {
       growthLabel: 'Yearly turnover', growth: [[2022, 710000], [2023, 880000], [2024, 1040000], [2025, 1265000]],
       assets: [['Grinding machine', 65000, 'Bill seen'], ['Raw material stock', 110000, 'Visit check'], ['Packing machine', 40000, 'Bill seen']],
       loans: [['Grinder purchase', 60000, 2024], ['Festival stock', 80000, 2025]], history: 'oooooooloooooooo', proofs: [0, 1, 2, 3, 4],
-      risks: ['Groundnut prices change quickly and can reduce profit.', 'Some shop buyers pay after 90 to 45 days.'],
+      risks: ['Groundnut prices change quickly and can reduce profit.', 'Some shop buyers pay after 30 to 45 days.'],
       req: { amount: 120000, title: 'Electric groundnut roaster', reason: 'Roasting by hand limits us to 60 kg a day. An electric roaster doubles output and keeps taste even, so we can supply two new wholesale buyers.', use: [['Electric roaster', 95000], ['Wiring and installation', 10000], ['Extra groundnut stock', 15000]], rate: 14, months: 18, funded: 70000 }
     },
     {
@@ -765,7 +764,7 @@ terms: {
       about: 'Drives his own auto on station and school routes.',
       inflow: [22, 20, 23, 21, 18, 14, 19, 22, 24, 27, 25, 23], spend: 16500, emi: 2200,
       growthLabel: 'Yearly income', growth: [[2022, 228000], [2023, 241000], [2024, 236000], [2025, 255000]],
-      assets: [['Auto-rickshaw (2019)', 105000, 'RC seen'], ['Gold ornaments', 90000, 'Self-declared']],
+      assets: [['Auto-rickshaw (2019)', 105000, 'RC seen'], ['Gold ornaments', 30000, 'Self-declared']],
       loans: [['Insurance and permit', 18000, 2024], ['Tyres and battery', 22000, 2025]], history: 'ooolooollooo', proofs: [0, 1, 2, 3],
       risks: ['Income drops in monsoon months and when the auto is being repaired.', '3 of 12 past instalments were paid late.', 'Already paying another EMI of ₹2,200.'],
       req: { amount: 35000, title: 'CNG kit service and engine repair', reason: 'The engine needs an overhaul and the CNG cylinder test is due. Without this work the auto cannot stay on the road and I lose my daily earnings.', use: [['Engine overhaul', 22000], ['CNG cylinder test and kit', 9000], ['Permit-related fees', 4000]], rate: 16, months: 12, funded: 8000 }
@@ -773,32 +772,32 @@ terms: {
     {
       id: 'rangreza', name: 'Rangreza Handloom Chadars', type: 'business', area: 'Akkalkot Road MIDC', dLat: -0.041, dLng: 0.052, work: 'Weaving unit, 14 years', since: 2023,
       about: 'Weaves cotton chadars and towels on 8 looms for traders in three states.',
-      inflow: [310, 290, 335, 360, 900, 270, 285, 390, 390, 455, 470, 410], spend: 292000, emi: 18000,
+      inflow: [310, 290, 335, 360, 300, 270, 285, 330, 390, 455, 470, 410], spend: 292000, emi: 18000,
       growthLabel: 'Yearly turnover', growth: [[2022, 3150000], [2023, 3480000], [2024, 3900000], [2025, 4240000]],
       assets: [['8 power looms', 960000, 'Visit check'], ['Finished stock', 420000, 'Visit check'], ['Delivery van', 210000, 'RC seen']],
       loans: [['Loom repair', 150000, 2023], ['Yarn stock', 250000, 2024], ['Dye house work', 200000, 2025]], history: 'oooooooooooooooolooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Yarn price and trader payment delays affect cash flow.', 'Larger request: repayment depends on wedding-season sales.'],
-      req: { amount: 900000, title: 'Yarn stock before wedding season', reason: 'Traders have asked for 2,400 extra chadar sets between January and April. Buying yarn now in bulk lowers our cost and secures these orders.', use: [['Cotton yarn', 240000], ['Dyes and chemicals', 40000], ['Packing material', 20000]], rate: 13, months: 24, funded: 165000 }
+      req: { amount: 300000, title: 'Yarn stock before wedding season', reason: 'Traders have asked for 2,400 extra chadar sets between January and April. Buying yarn now in bulk lowers our cost and secures these orders.', use: [['Cotton yarn', 240000], ['Dyes and chemicals', 40000], ['Packing material', 20000]], rate: 13, months: 24, funded: 165000 }
     },
     {
       id: 'anjali', name: 'Anjali Deshmukh', type: 'person', area: 'Navi Peth', dLat: 0.058, dLng: 0.022, work: 'Home tiffin service, 1 year', since: 2026,
       about: 'Cooks lunch tiffins for students and office staff near Navi Peth.',
       inflow: [6, 8, 9, 11, 10, 12, 14, 15, 15, 17, 18, 18], spend: 7000, emi: 0,
-      growthLabel: 'Yearly income', growth: [[2025, 62000], [2026, 159000]],
+      growthLabel: 'Yearly income', growth: [[2025, 62000], [2026, 153000]],
       assets: [['Kitchen equipment', 18000, 'Visit check'], ['Savings', 9000, 'Statement seen']],
       loans: [], history: '', proofs: [0, 1, 2, 3],
       risks: ['First-time borrower: no repayment record yet.', 'The business is new and income history is short.'],
-      req: { amount: 20000, title: 'Larger cookware and delivery boxes', reason: 'I now get more tiffin requests than my kitchen can handle. Bigger vessels and 90 steel boxes will help me serve a nearby coaching class.', use: [['Large cookware', 9000], ['90 steel tiffin boxes', 8000], ['Gas connection deposit', 9000]], rate: 14, months: 10, funded: 4000 }
+      req: { amount: 20000, title: 'Larger cookware and delivery boxes', reason: 'I now get more tiffin requests than my kitchen can handle. Bigger vessels and 30 steel boxes will help me serve a nearby coaching class.', use: [['Large cookware', 9000], ['30 steel tiffin boxes', 8000], ['Gas connection deposit', 3000]], rate: 14, months: 10, funded: 4000 }
     },
     {
       id: 'kavita', name: 'Kavita Mane', type: 'person', area: 'Mohol', dLat: 0.145, dLng: -0.095, work: 'Dairy farmer, 11 years', since: 2024,
       about: 'Keeps three buffaloes and sells milk to the village collection centre.',
-      inflow: [26, 27, 29, 24, 21, 20, 23, 28, 90, 31, 32, 90], spend: 17500, emi: 0,
+      inflow: [26, 27, 29, 24, 21, 20, 23, 28, 30, 31, 32, 30], spend: 17500, emi: 0,
       growthLabel: 'Yearly income', growth: [[2022, 232000], [2023, 268000], [2024, 291000], [2025, 322000]],
       assets: [['3 buffaloes', 240000, 'Visit check'], ['Cattle shed', 90000, 'Self-declared'], ['Milk cans and cutter', 22000, 'Bill seen']],
       loans: [['Fodder cutter', 20000, 2024], ['Buffalo purchase', 55000, 2025]], history: 'ooooooooloooooooo', proofs: [0, 1, 2, 3, 4],
       risks: ['Animal illness can reduce milk income.', 'Fodder costs rise in summer.'],
-      req: { amount: 60000, title: 'One more milking buffalo', reason: 'The collection centre can take more milk. A fourth buffalo adds about 8 litres a day, which covers the instalment with money left over.', use: [['Buffalo (part payment)', 52000], ['Insurance', 9000], ['Starting fodder', 5000]], rate: 13, months: 18, funded: 25000 }
+      req: { amount: 60000, title: 'One more milking buffalo', reason: 'The collection centre can take more milk. A fourth buffalo adds about 8 litres a day, which covers the instalment with money left over.', use: [['Buffalo (part payment)', 52000], ['Insurance', 3000], ['Starting fodder', 5000]], rate: 13, months: 18, funded: 25000 }
     },
     {
       id: 'vitthal', name: 'Vitthal Steel Fabrication', type: 'business', area: 'Barshi', dLat: -0.155, dLng: -0.115, work: 'Workshop, 4 years', since: 2025,
@@ -808,13 +807,13 @@ terms: {
       assets: [['Welding sets', 55000, 'Bill seen'], ['Cutting machine', 35000, 'Self-declared']],
       loans: [['Working capital', 70000, 2025]], history: 'oolomolo', proofs: [0, 1, 3, 4],
       risks: ['Income swings widely from month to month.', '1 instalment missed and 2 paid late.', 'Turnover fell in the last full year.'],
-      req: { amount: 150000, title: 'Pipe bending machine', reason: 'We currently send bending work outside and lose time and margin. Our own machine will help us take bigger gate and shed orders.', use: [['Pipe bending machine', 125000], ['Power connection upgrade', 15000], ['Transport', 10000]], rate: 17, months: 24, funded: 90000 }
+      req: { amount: 150000, title: 'Pipe bending machine', reason: 'We currently send bending work outside and lose time and margin. Our own machine will help us take bigger gate and shed orders.', use: [['Pipe bending machine', 125000], ['Power connection upgrade', 15000], ['Transport', 10000]], rate: 17, months: 24, funded: 30000 }
     },
     {
       id: 'mauli', name: 'Mauli Prasad Bhandar', type: 'business', area: 'Pandharpur', dLat: 0.125, dLng: 0.155, work: 'Sweets and prasad shop, 8 years', since: 2025,
       about: 'Sells pedha and prasad packets near the temple road. Sales peak during yatra seasons.',
       inflow: [90, 84, 96, 110, 105, 290, 240, 98, 92, 102, 215, 108], spend: 98000, emi: 0,
-      growthLabel: 'Yearly turnover', growth: [[2022, 910000], [2023, 1180000], [2024, 1390000], [2025, 1520000]],
+      growthLabel: 'Yearly turnover', growth: [[2022, 910000], [2023, 1180000], [2024, 1330000], [2025, 1520000]],
       assets: [['Shop counter and freezer', 85000, 'Visit check'], ['Stock', 60000, 'Visit check']],
       loans: [['Freezer', 45000, 2025]], history: 'oooooooooo', proofs: [0, 1, 2, 4],
       risks: ['A large share of yearly sales comes from a few festival months.', 'Bank statement not yet verified.'],
@@ -823,22 +822,22 @@ terms: {
     {
       id: 'rohit', name: 'Rohit Gaikwad', type: 'person', area: 'Pune', dLat: -0.275, dLng: 0.215, work: 'Mobile repair stall, 2 years', since: 2026,
       about: 'Runs a small mobile repair stall and sells accessories.',
-      inflow: [34, 28, 90, 21, 25, 19, 27, 23, 29, 20, 24, 22], spend: 19500, emi: 3500,
-      growthLabel: 'Yearly income', growth: [[2024, 342000], [2025, 906000]],
+      inflow: [34, 28, 30, 21, 25, 19, 27, 23, 29, 20, 24, 22], spend: 19500, emi: 3500,
+      growthLabel: 'Yearly income', growth: [[2024, 342000], [2025, 306000]],
       assets: [['Repair tools', 26000, 'Self-declared'], ['Accessory stock', 35000, 'Self-declared']],
       loans: [['Stall deposit', 25000, 2025]], history: 'olmolm', proofs: [0, 1],
       risks: ['Outside your area: hard to visit or follow up.', '2 instalments missed and 2 paid late.', 'Address, bank statement and work proof not verified.'],
-      req: { amount: 80000, title: 'Stall expansion and new stock', reason: 'I want to rent the space next to my stall and keep more accessories to increase daily sales.', use: [['Rent deposit', 40000], ['Accessory stock', 90000], ['Display racks', 10000]], rate: 19, months: 12, funded: 6000 }
+      req: { amount: 80000, title: 'Stall expansion and new stock', reason: 'I want to rent the space next to my stall and keep more accessories to increase daily sales.', use: [['Rent deposit', 40000], ['Accessory stock', 30000], ['Display racks', 10000]], rate: 19, months: 12, funded: 6000 }
     },
     {
       id: 'greenfield', name: 'Greenfield Agro Traders', type: 'business', area: 'Latur', dLat: 0.295, dLng: -0.235, work: 'Grain trading, 3 years', since: 2025,
       about: 'Buys pulses from farmers and sells to mills.',
-      inflow: [420, 380, 290, 210, 240, 190, 260, 310, 450, 520, 390, 390], spend: 905000, emi: 22000,
-      growthLabel: 'Yearly turnover', growth: [[2023, 3600000], [2024, 4900000], [2025, 3990000]],
+      inflow: [420, 380, 290, 210, 240, 190, 260, 310, 450, 520, 390, 330], spend: 305000, emi: 22000,
+      growthLabel: 'Yearly turnover', growth: [[2023, 3600000], [2024, 4300000], [2025, 3990000]],
       assets: [['Weighing equipment', 60000, 'Bill seen'], ['Grain stock', 380000, 'Self-declared']],
       loans: [['Season purchase', 200000, 2025]], history: 'ooolloom', proofs: [0, 1, 3, 4],
       risks: ['Outside your area: hard to visit or follow up.', 'Commodity prices can cause sudden losses.', 'Address visit not done.'],
-      req: { amount: 250000, title: 'Tur dal purchase for the season', reason: 'Buying tur at harvest and selling to mills over the following months needs more working capital.', use: [['Grain purchase', 220000], ['Storage and bags', 90000]], rate: 18, months: 12, funded: 40000 }
+      req: { amount: 250000, title: 'Tur dal purchase for the season', reason: 'Buying tur at harvest and selling to mills over the following months needs more working capital.', use: [['Grain purchase', 220000], ['Storage and bags', 30000]], rate: 18, months: 12, funded: 40000 }
     }
   ];
 
@@ -1089,7 +1088,7 @@ terms: {
     save();
   }
 
-  /* ================= 4. Legal Modal & Map with 10 km / 90 km Circles ================= */
+  /* ================= 4. Legal Modal, Win Notice & Map ================= */
 
   let activeModalDoc = null;
 
@@ -1126,6 +1125,46 @@ terms: {
       close();
       toast(t('privacyAndLegal'));
     });
+  }
+
+  const WIN_IMAGE_PATH = 'Winners%20with%20judges.jpg';
+  let winModalShown = false;
+
+  function openWinPopup() {
+    const modal = $('#legalModal');
+    const box = $('#legalModalBox');
+    if (!modal || !box) return;
+
+    activeModalDoc = 'win';
+    box.innerHTML = `
+      <div class="modal-head">
+        <h2 id="legalModalTitle">We Win 🏆</h2>
+        <button class="icon-btn" type="button" id="closeWinX" aria-label="${esc(t('closeBtn'))}">✕</button>
+      </div>
+      <div class="modal-body">
+        <span class="win-badge">Fintech2047 Champions · Team ApnaSaath</span>
+        <img src="${WIN_IMAGE_PATH}" alt="Team ApnaSaath winning photo" class="win-photo" onerror="this.style.display='none'">
+        <p><strong>We Win!</strong> This entire product—from <strong>Saath Circles</strong> and GPS circle discovery to borrower/lender flows, agreements, loans, and <strong>Perks</strong>—is owned exclusively by us (<strong>All Rights Reserved</strong>).</p>
+        <p><strong>Warning:</strong> Do not copy, reuse, clone, or distribute our code, features, or business model without prior written permission. Only the third-party map libraries/tiles (Leaflet and OpenStreetMap) belong to their respective owners.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn small-btn" style="flex:1" type="button" id="closeWinBtn">Continue to ApnaSaath</button>
+      </div>
+    `;
+    modal.hidden = false;
+
+    const close = () => {
+      modal.hidden = true;
+      activeModalDoc = null;
+    };
+    $('#closeWinX').addEventListener('click', close);
+    $('#closeWinBtn').addEventListener('click', close);
+  }
+
+  function openWinPopupOnce() {
+    if (winModalShown) return;
+    winModalShown = true;
+    openWinPopup();
   }
 
   const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1542,7 +1581,7 @@ terms: {
           const rate = Number(form.elements.rate.value) || 13;
           const months = Number(form.elements.months.value) || 12;
           const inflowVal = Math.max(5000, Math.round(Number(form.elements.inflow.value) || 50000));
-          const spendVal = Math.max(1000, Math.round(Number(form.elements.spend.value) || 90000));
+          const spendVal = Math.max(1000, Math.round(Number(form.elements.spend.value) || 30000));
           const useItem = form.elements.useItem.value.trim() || 'Business equipment & stock';
           const assetVal = Math.max(0, Math.round(Number(form.elements.assetVal.value) || 100000));
           const perkOffer = form.elements.perkOffer.value.trim();
@@ -1781,7 +1820,7 @@ terms: {
   };
 
   /* ---------------- Updated Agreement Terms & Risk Disclosures ---------------- */
-function agreementForm({ title, lender, borrower, rate, months, circleTier, max, min }) {
+  function agreementForm({ title, lender, borrower, rate, months, circleTier, max, min }) {
     const termParas = LEGAL_DOCS.terms[S.lang].paras;
     const checks = [...LEGAL_DOCS.terms[S.lang].bullets];
     if (circleTier === 'outside') checks.push(CIRCLES.outside.warn);
@@ -2317,5 +2356,6 @@ function agreementForm({ title, lender, borrower, rate, months, circleTier, max,
   window.addEventListener('hashchange', render);
 
   render();
+  openWinPopupOnce();
   if (S.loggedIn) syncGpsAutomatically();
 })();
